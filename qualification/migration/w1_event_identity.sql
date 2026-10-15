@@ -69,7 +69,9 @@ declare
   v_finalized_at timestamptz := clock_timestamp();
 begin
   if p_round_date is null then raise exception 'round_date is required'; end if;
-  if p_event_type not in ('skins','glow') then raise exception 'event_type must be skins or glow'; end if;
+  if p_event_type not in ('skins','glow') and p_event_type !~ '^tag-challenge:[A-Za-z0-9_-]{1,120}$' then
+    raise exception 'event_type must identify Skins, Glow, or a Tag Challenge round';
+  end if;
   if jsonb_typeof(coalesce(p_assignments,'[]'::jsonb)) <> 'array' then raise exception 'assignments must be an array'; end if;
   if jsonb_typeof(coalesce(p_available_tags,'[]'::jsonb)) <> 'array' then raise exception 'available_tags must be an array'; end if;
   if jsonb_array_length(coalesce(p_assignments,'[]'::jsonb)) > 200 then raise exception 'assignments exceeds 200 rows'; end if;

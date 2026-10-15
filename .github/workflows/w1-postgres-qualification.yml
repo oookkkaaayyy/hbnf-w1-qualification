@@ -54,12 +54,18 @@ jobs:
           psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/w1_tag_revision_order.sql
           psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/inline_back_start_tag.sql
           psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/w1_event_identity.sql
+          psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/w1_tag_challenge.sql
       - name: Run existing database lifecycle and no-login checks
         run: |
           psql -X -v ON_ERROR_STOP=1 -f qualification/lifecycle.sql
           psql -X -v ON_ERROR_STOP=1 -f qualification/no-login.sql
       - name: Test event identity, chronology, corrections and revisions
         run: psql -X -v ON_ERROR_STOP=1 -f qualification/event_identity.sql
+      - name: Test recovered Tag Challenge shared-event integration
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f qualification/tag_challenge.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/rollback/rollback_w1_tag_challenge.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/tag_challenge_rollback_check.sql
       - name: Test concurrent stale finalizations
         run: bash qualification/concurrency.sh
       - name: Verify safe application rollback and compatibility
