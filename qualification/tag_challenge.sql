@@ -24,6 +24,7 @@ declare
   v_stale_state_updated timestamptz;
   v_alice integer;
   v_bob integer;
+  v_nonparticipant integer;
   v_available jsonb;
   v_round jsonb;
   v_assignments jsonb;
@@ -40,28 +41,29 @@ begin
   v_stale_state_updated := v_state_updated;
   select tag_number into v_alice from public.hbnf_current_tag_entries where player_key='alice';
   select tag_number into v_bob from public.hbnf_current_tag_entries where player_key='bob';
-  if v_alice <> 17 or v_bob <> 15 then raise exception 'unexpected baseline holder fixture: Alice %, Bob %',v_alice,v_bob; end if;
+  select tag_number into v_nonparticipant from public.hbnf_current_tag_entries where player_key='nonparticipant';
+  if v_alice is null or v_bob is null or v_alice=v_bob then raise exception 'unexpected baseline holder fixture: Alice %, Bob %',v_alice,v_bob; end if;
   select coalesce(jsonb_agg(jsonb_build_object('tag_number',tag_number,'source',source,'notes',notes) order by tag_number),'[]'::jsonb)
     into v_available from public.hbnf_current_available_tags;
 
-  -- Historical helper result for this synthetic challenge: Alice #17 and Bob
-  -- #15 participate; Alice wins and takes #15. Nonparticipant #99 is omitted.
+  -- Historical helper result for this synthetic challenge: Alice wins and
+  -- takes Bob's tag. The nonparticipant is omitted from the assignment pool.
   v_round := jsonb_build_object(
     'id','tag-2026-01-04-challenge-01','title','Same-day challenge','date',v_date::text,
     'status','finalized','tagsApplied',true,
     'participants',jsonb_build_array(
-      jsonb_build_object('id','tc-a','name','Alice','tagBefore',17,'tagAfter',15,'place',1,'scores',jsonb_build_array(2),'total',2,'relativeToPar',-1,'status','active'),
-      jsonb_build_object('id','tc-b','name','Bob','tagBefore',15,'tagAfter',17,'place',2,'scores',jsonb_build_array(3),'total',3,'relativeToPar',0,'status','active')
+      jsonb_build_object('id','tc-a','name','Alice','tagBefore',v_alice,'tagAfter',v_bob,'place',1,'scores',jsonb_build_array(2),'total',2,'relativeToPar',-1,'status','active'),
+      jsonb_build_object('id','tc-b','name','Bob','tagBefore',v_bob,'tagAfter',v_alice,'place',2,'scores',jsonb_build_array(3),'total',3,'relativeToPar',0,'status','active')
     )
   );
-  v_assignments := '[{"player_key":"alice","player_name":"Alice","tag_number":15,"status":"confirmed"},{"player_key":"bob","player_name":"Bob","tag_number":17,"status":"confirmed"}]'::jsonb;
+  v_assignments := jsonb_build_array(jsonb_build_object('player_key','alice','player_name','Alice','tag_number',v_bob,'status','confirmed'),jsonb_build_object('player_key','bob','player_name','Bob','tag_number',v_alice,'status','confirmed'));
   v_result := public.hbnf_finalize_tag_challenge_v1(v_date,v_round->>'id',v_round,'{}'::jsonb,'{}'::jsonb,
     v_assignments,v_available,v_id,0,v_rev,v_state_updated);
   if v_result->>'status'<>'saved' or v_result->>'applied_current'<>'true' then raise exception 'anon Tag Challenge finalization failed: %',v_result; end if;
   if (select latest_finalized_event_type from public.hbnf_tag_authority_state where id=1) <> 'tag-challenge:tag-2026-01-04-challenge-01' then raise exception 'challenge did not win same-date chronology'; end if;
-  if (select tag_number from public.hbnf_current_tag_entries where player_key='alice')<>15
-     or (select tag_number from public.hbnf_current_tag_entries where player_key='bob')<>17
-     or (select tag_number from public.hbnf_current_tag_entries where player_key='nonparticipant')<>99 then
+  if (select tag_number from public.hbnf_current_tag_entries where player_key='alice')<>v_bob
+     or (select tag_number from public.hbnf_current_tag_entries where player_key='bob')<>v_alice
+     or (select tag_number from public.hbnf_current_tag_entries where player_key='nonparticipant')<>v_nonparticipant then
     raise exception 'challenge changed an unexpected physical holder';
   end if;
   if (select state_json#>>array['tagChallenges','rounds',v_round->>'id','status'] from public.league_state where id=1)<>'finalized' then raise exception 'round scorecard did not save atomically'; end if;
@@ -72,7 +74,7 @@ begin
   -- Same-date Glow finalizes after the uniquely identified challenge; the
   -- existing Skins and Glow event keys remain distinct and chronological.
   v_result := public.hbnf_finalize_round_tags_v3(v_date,'glow',
-    '[{"player_key":"alice","player_name":"Alice","tag_number":17,"status":"confirmed"},{"player_key":"bob","player_name":"Bob","tag_number":15,"status":"confirmed"}]'::jsonb,
+    jsonb_build_array(jsonb_build_object('player_key','alice','player_name','Alice','tag_number',v_alice,'status','confirmed'),jsonb_build_object('player_key','bob','player_name','Bob','tag_number',v_bob,'status','confirmed')),
     v_available,'50000000-0000-4000-8000-000000000004',0,v_rev);
   if v_result->>'status'<>'saved' or v_result->>'applied_current'<>'true' then raise exception 'same-date Glow did not follow challenge: %',v_result; end if;
   v_rev := v_rev+1;
@@ -81,7 +83,7 @@ begin
   -- A newer Skins event controls the shared holders after both same-date event
   -- types. The challenge event's correction below must not roll them back.
   v_result := public.hbnf_finalize_round_tags_v3(v_date+1,'skins',
-    '[{"player_key":"alice","player_name":"Alice","tag_number":15,"status":"confirmed"},{"player_key":"bob","player_name":"Bob","tag_number":17,"status":"confirmed"}]'::jsonb,
+    jsonb_build_array(jsonb_build_object('player_key','alice','player_name','Alice','tag_number',v_bob,'status','confirmed'),jsonb_build_object('player_key','bob','player_name','Bob','tag_number',v_alice,'status','confirmed')),
     v_available,'50000000-0000-4000-8000-000000000005',0,v_rev);
   if v_result->>'status'<>'saved' or v_result->>'applied_current'<>'true' then raise exception 'newer Skins event did not become authoritative: %',v_result; end if;
   v_rev := v_rev+1;
@@ -90,14 +92,14 @@ begin
 
   -- Correct the older challenge using its existing revision. It stays in
   -- history, but the newer Skins holders are not overwritten.
-  v_round := jsonb_set(v_round,'{participants,0,tagAfter}','17'::jsonb);
-  v_round := jsonb_set(v_round,'{participants,1,tagAfter}','15'::jsonb);
-  v_assignments := '[{"player_key":"alice","player_name":"Alice","tag_number":17,"status":"confirmed"},{"player_key":"bob","player_name":"Bob","tag_number":15,"status":"confirmed"}]'::jsonb;
+  v_round := jsonb_set(v_round,'{participants,0,tagAfter}',to_jsonb(v_alice));
+  v_round := jsonb_set(v_round,'{participants,1,tagAfter}',to_jsonb(v_bob));
+  v_assignments := jsonb_build_array(jsonb_build_object('player_key','alice','player_name','Alice','tag_number',v_alice,'status','confirmed'),jsonb_build_object('player_key','bob','player_name','Bob','tag_number',v_bob,'status','confirmed'));
   v_result := public.hbnf_finalize_tag_challenge_v1((v_round->>'date')::date,v_round->>'id',v_round,'{}'::jsonb,'{}'::jsonb,
     v_assignments,v_available,v_correction_id,1,v_rev,v_state_updated);
   if v_result->>'status'<>'saved' or v_result->>'applied_current'<>'false' then raise exception 'historical challenge correction applied to current holders: %',v_result; end if;
-  if (select tag_number from public.hbnf_current_tag_entries where player_key='alice')<>15
-     or (select tag_number from public.hbnf_current_tag_entries where player_key='bob')<>17 then raise exception 'older challenge correction overwrote newer Skins holders'; end if;
+  if (select tag_number from public.hbnf_current_tag_entries where player_key='alice')<>v_bob
+     or (select tag_number from public.hbnf_current_tag_entries where player_key='bob')<>v_alice then raise exception 'older challenge correction overwrote newer Skins holders'; end if;
   if (select latest_finalized_event_type from public.hbnf_tag_authority_state where id=1)<>'skins' then raise exception 'latest event identity changed after old correction'; end if;
   v_rev := v_rev+1;
   select updated_at into v_state_updated from public.league_state where id=1;
