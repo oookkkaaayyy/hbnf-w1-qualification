@@ -1,0 +1,62 @@
+name: HBNF W1 inline tag draft qualification
+
+on:
+  push:
+    branches: [w1-pg-qualification]
+    paths:
+      - '.github/workflows/w1-inline-tag-qualification.yml'
+      - 'inline-qualification/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hbnf-w1-inline-tag-qualification
+  cancel-in-progress: false
+
+jobs:
+  qualify-inline-tags:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+    steps:
+      - name: Checkout isolated qualification sources
+        uses: actions/checkout@v4
+      - name: Create synthetic HBNF schema and no-login roles
+        run: psql -X -v ON_ERROR_STOP=1 -f qualification/schema.sql
+      - name: Install exact archived baseline RPCs
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f qualification/legacy/add-current-tag-holder-rpc.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/legacy/fix-round-tags-finalization-available-pool.sql
+      - name: Apply existing revision and event-order test migration
+        run: psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/w1_tag_revision_order.sql
+      - name: Create isolated Round Tags entry contract
+        run: psql -X -v ON_ERROR_STOP=1 -f inline-qualification/round-tag-entry-fixture.sql
+      - name: Apply Back 9 draft column migration
+        run: psql --single-transaction -X -v ON_ERROR_STOP=1 -f inline-qualification/inline_back_start_tag.sql
+      - name: Qualify draft writes, stale CAS, official holders and finalization
+        run: psql -X -v ON_ERROR_STOP=1 -f inline-qualification/test.sql
+      - name: Roll back Back 9 draft column migration
+        run: psql --single-transaction -X -v ON_ERROR_STOP=1 -f inline-qualification/rollback.sql
+      - name: Verify rollback removes only the staged column
+        run: psql -X -v ON_ERROR_STOP=1 -f inline-qualification/rollback-check.sql
