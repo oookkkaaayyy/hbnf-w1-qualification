@@ -168,6 +168,7 @@ declare
   v_authority public.hbnf_tag_authority_state%rowtype;
   v_existing public.hbnf_round_tag_finalizations%rowtype;
   v_has_round boolean; v_apply_current boolean; v_idempotent boolean := false;
+  v_existing_round_revision bigint;
   v_latest_finalized_round date;
   v_edit_id uuid := coalesce(p_client_edit_id,gen_random_uuid());
   v_finalized_at timestamptz := clock_timestamp();
@@ -185,6 +186,7 @@ begin
   if not found then raise exception 'tag authority row 1 is required'; end if;
   select f.* into v_existing from public.hbnf_round_tag_finalizations as f where f.round_date=p_round_date for update;
   v_has_round := found;
+  v_existing_round_revision := case when v_has_round then v_existing.revision else 0 end;
 
   if v_has_round and v_existing.client_edit_id=v_edit_id then
     if v_existing.assignments is distinct from coalesce(p_assignments,'[]'::jsonb)
@@ -196,8 +198,8 @@ begin
     v_finalized_at := v_existing.finalized_at;
   elsif p_expected_authority_revision is null or p_expected_authority_revision <> v_authority.revision
      or p_expected_round_revision is null
-     or p_expected_round_revision <> case when v_has_round then v_existing.revision else 0 end then
-    return jsonb_build_object('status','conflict','reason','revision','revision',case when v_has_round then v_existing.revision else 0 end,'current_revision',v_authority.revision,'latest_finalized_round',v_authority.latest_finalized_round);
+     or p_expected_round_revision <> v_existing_round_revision then
+    return jsonb_build_object('status','conflict','reason','revision','revision',v_existing_round_revision,'current_revision',v_authority.revision,'latest_finalized_round',v_authority.latest_finalized_round);
   end if;
 
   v_apply_current := v_authority.latest_finalized_round is null or p_round_date >= v_authority.latest_finalized_round;
