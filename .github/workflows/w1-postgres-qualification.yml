@@ -1,0 +1,63 @@
+name: HBNF W1 PostgreSQL qualification
+
+on:
+  push:
+    branches: [w1-pg-qualification]
+    paths:
+      - '.github/workflows/w1-postgres-qualification.yml'
+      - 'qualification/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hbnf-w1-postgres-qualification
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+      POSTGRES_PASSWORD: postgres
+    steps:
+      - name: Checkout isolated qualification sources
+        uses: actions/checkout@v4
+      - name: Create synthetic HBNF schema and no-login roles
+        run: psql -X -v ON_ERROR_STOP=1 -f qualification/schema.sql
+      - name: Install exact archived baseline RPCs
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f qualification/legacy/add-current-tag-holder-rpc.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/legacy/fix-round-tags-finalization-available-pool.sql
+      - name: Apply staged W1 migration atomically
+        run: psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/w1_tag_revision_order.sql
+      - name: Qualify stale revisions, event order, correction, retry, and no-login grants
+        run: psql -X -v ON_ERROR_STOP=1 -f qualification/lifecycle.sql
+      - name: Qualify current no-login scoring and manual tag workflow
+        run: psql -X -v ON_ERROR_STOP=1 -f qualification/no-login.sql
+      - name: Qualify concurrent finalization conflict
+        run: bash qualification/concurrency.sh
+      - name: Roll back W1 atomically
+        run: psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/rollback/restore_9.6.26_2.sql
+      - name: Verify rollback restores established workflow
+        run: psql -X -v ON_ERROR_STOP=1 -f qualification/rollback-check.sql
