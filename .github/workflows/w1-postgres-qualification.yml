@@ -41,23 +41,28 @@ jobs:
       PGDATABASE: postgres
       POSTGRES_PASSWORD: postgres
     steps:
-      - name: Checkout isolated qualification sources
+      - name: Checkout qualification sources
         uses: actions/checkout@v4
-      - name: Create synthetic HBNF schema and no-login roles
+      - name: Create synthetic HBNF schema and roles
         run: psql -X -v ON_ERROR_STOP=1 -f qualification/schema.sql
-      - name: Install exact archived baseline RPCs
+      - name: Install verified archived baseline RPCs
         run: |
           psql -X -v ON_ERROR_STOP=1 -f qualification/legacy/add-current-tag-holder-rpc.sql
           psql -X -v ON_ERROR_STOP=1 -f qualification/legacy/fix-round-tags-finalization-available-pool.sql
-      - name: Apply staged W1 migration atomically
-        run: psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/w1_tag_revision_order.sql
-      - name: Qualify stale revisions, event order, correction, retry, and no-login grants
-        run: psql -X -v ON_ERROR_STOP=1 -f qualification/lifecycle.sql
-      - name: Qualify current no-login scoring and manual tag workflow
-        run: psql -X -v ON_ERROR_STOP=1 -f qualification/no-login.sql
-      - name: Qualify concurrent finalization conflict
+      - name: Apply staged W1 migrations
+        run: |
+          psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/w1_tag_revision_order.sql
+          psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/inline_back_start_tag.sql
+          psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/w1_event_identity.sql
+      - name: Run existing database lifecycle and no-login checks
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f qualification/lifecycle.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/no-login.sql
+      - name: Test event identity, chronology, corrections and revisions
+        run: psql -X -v ON_ERROR_STOP=1 -f qualification/event_identity.sql
+      - name: Test concurrent stale finalizations
         run: bash qualification/concurrency.sh
-      - name: Roll back W1 atomically
-        run: psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/rollback/restore_9.6.26_2.sql
-      - name: Verify rollback restores established workflow
-        run: psql -X -v ON_ERROR_STOP=1 -f qualification/rollback-check.sql
+      - name: Verify safe application rollback and compatibility
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f qualification/rollback/rc7_safe_application_rollback.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/rollback-check.sql
