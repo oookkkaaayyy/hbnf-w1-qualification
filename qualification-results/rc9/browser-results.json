@@ -5,8 +5,8 @@
     "files": [
       {
         "path": "rc9-browser/site/skins.html",
-        "source_sha256": "f1bedb4d85be9e6cfbfc7f7415b7bbaf7cdf5764f22ce6e1cccfd4fbef602535",
-        "ci_sha256": "b17c59565016ce6ebbc8166758c4c6e348cfab4b55ddd10a2eb9e197c394eef0"
+        "source_sha256": "92c2aa724a4337b2a6410b84d38fd1df22d52d78404a647e099b9c48f7454b4c",
+        "ci_sha256": "e67e80120e75003b92d5018d97af797a20c0ca909b1f5843f272de5a4a8ca996"
       },
       {
         "path": "rc9-browser/site/glow.html",
@@ -57,11 +57,6 @@
         "path": "rc9-browser/site/w1-preview-adapter.js",
         "source_sha256": "9d42bbd48caba792d60452df95634118b44b4b1ace7c332404f8cddf164f8c42",
         "ci_sha256": "4b17635c6f87dc8db3183cb4cd919c9367f900a562389ad046ff584915a2b990"
-      },
-      {
-        "path": "rc9-browser/site/apple-touch-icon.png",
-        "source_sha256": "cb9d1f7369410104e1181202b93f184c1a9c897f723b072f5679ea3d2855ae70",
-        "ci_sha256": "cb9d1f7369410104e1181202b93f184c1a9c897f723b072f5679ea3d2855ae70"
       }
     ]
   },
@@ -183,6 +178,11 @@
       "detail": ""
     },
     {
+      "name": "F9 projection fixture exposes two Matt score controls",
+      "status": "PASS",
+      "detail": "{\"id\":\"card_1_p_3\",\"card\":\"card_1\"}"
+    },
+    {
       "name": "Skins Front 9 name and tag rendered together",
       "status": "PASS",
       "detail": ""
@@ -203,14 +203,169 @@
       "detail": "document=1440, viewport=1440"
     },
     {
-      "name": "Skins Front 9 live projection appears after saved score",
-      "status": "FAIL",
-      "detail": "{\"f9Projection\":[\"#3\",\"#6\",\"#10\",\"#17\",\"#7\",\"—\"],\"f9Debug\":{\"save\":{\"dirty\":false,\"status\":\"Staging sandbox • local saves only\"},\"status\":\"Staging sandbox • local saves only\",\"date\":\"2026-10-20\",\"winners\":{\"1\":\"card_1_p_0\",\"2\":\"card_1_p_1\"},\"roundTagMap\":{\"Fixture Jason\":3,\"Fixture Fox\":6,\"Fixture Andrew\":10,\"Fixture Matt\":17,\"Fixture Quiotee\":7,\"Fixture Partner A\":21,\"Fixture Partner B\":22,\"Fixture Partner C\":23,\"Fixture Partner D\":24,\"Fixture Partner E\":25,\"Fixture Partner F\":26,\"Fixture Partner G\":27},\"projected\":{\"Fixture Jason\":3,\"Fixture Fox\":6,\"Fixture Andrew\":10,\"Fixture Matt\":17,\"Fixture Quiotee\":7,\"Fixture Partner A\":21,\"Fixture Partner B\":22,\"Fixture Partner C\":23,\"Fixture Partner D\":24,\"Fixture Partner E\":25,\"Fixture Partner F\":26,\"Fixture Partner G\":27},\"projectionRows\":[{\"name\":\"Fixture Jason\",\"score\":1},{\"name\":\"Fixture Fox\",\"score\":1},{\"name\":\"Fixture Andrew\",\"score\":0},{\"name\":\"Fixture Matt\",\"score\":0},{\"name\":\"Fixture Quiotee\",\"score\":0},{\"name\":\"Fixture Missing Tag\",\"score\":0}],\"tagLabels\":[\"Fixture Jason, starting tag #3, projected tag unavailable\",\"Fixture Fox, starting tag #6, projected tag unavailable\",\"Fixture Andrew, starting tag #10, projected tag unavailable\"]}}"
+      "name": "Skins Front 9 live projected tags follow saved scores",
+      "status": "PASS",
+      "detail": "{\"f9Projection\":[\"#3 → #6\",\"#6 → #10\",\"#10 → #17\",\"#17 → #3\",\"#7\",\"—\"],\"f9Debug\":{\"save\":{\"dirty\":false,\"status\":\"Staging sandbox • local saves only\"},\"status\":\"Staging sandbox • local saves only\",\"date\":\"2026-10-20\",\"winners\":{\"1\":\"card_1_p_0\",\"2\":\"card_1_p_1\",\"3\":\"card_1_p_3\",\"4\":\"card_1_p_3\"},\"roundTagMap\":{\"Fixture Jason\":3,\"Fixture Fox\":6,\"Fixture Andrew\":10,\"Fixture Matt\":17,\"Fixture Quiotee\":7,\"Fixture Partner A\":21,\"Fixture Partner B\":22,\"Fixture Partner C\":23,\"Fixture Partner D\":24,\"Fixture Partner E\":25,\"Fixture Partner F\":26,\"Fixture Partner G\":27},\"projected\":{\"Fixture Jason\":6,\"Fixture Fox\":10,\"Fixture Andrew\":17,\"Fixture Matt\":3,\"Fixture Quiotee\":7,\"Fixture Partner A\":21,\"Fixture Partner B\":22,\"Fixture Partner C\":23,\"Fixture Partner D\":24,\"Fixture Partner E\":25,\"Fixture Partner F\":26,\"Fixture Partner G\":27},\"projectionRows\":[{\"name\":\"Fixture Jason\",\"score\":1},{\"name\":\"Fixture Fox\",\"score\":1},{\"name\":\"Fixture Andrew\",\"score\":0},{\"name\":\"Fixture Matt\",\"score\":2},{\"name\":\"Fixture Quiotee\",\"score\":0},{\"name\":\"Fixture Missing Tag\",\"score\":0}],\"tagLabels\":[\"Fixture Jason, starting tag #3, projected tag #6\",\"Fixture Fox, starting tag #6, projected tag #10\",\"Fixture Andrew, starting tag #10, projected tag #17\",\"Fixture Matt, starting tag #17, projected tag #3\",\"Fixture Quiotee, starting tag #7, not brought today; keeps official tag\"]}}"
     },
     {
-      "name": "Skins workflow",
-      "status": "FAIL",
-      "detail": "Error: Skins Front 9 live projection appears after saved score: {\"f9Projection\":[\"#3\",\"#6\",\"#10\",\"#17\",\"#7\",\"—\"],\"f9Debug\":{\"save\":{\"dirty\":false,\"status\":\"Staging sandbox • local saves only\"},\"status\":\"Staging sandbox • local saves only\",\"date\":\"2026-10-20\",\"winners\":{\"1\":\"card_1_p_0\",\"2\":\"card_1_p_1\"},\"roundTagMap\":{\"Fixture Jason\":3,\"Fixture Fox\":6,\"Fixture Andrew\":10,\"Fixture Matt\":17,\"Fixture Quiotee\":7,\"Fixture Partner A\":21,\"Fixture Partner B\":22,\"Fixture Partner C\":23,\"Fixture Partner D\":24,\"Fixture Partner E\":25,\"Fixture Partner F\":26,\"Fixture Partner G\":27},\"projected\":{\"Fixture Jason\":3,\"Fixture Fox\":6,\"Fixture Andrew\":10,\"Fixture Matt\":17,\"Fixture Quiotee\":7,\"Fixture Partner A\":21,\"Fixture Partner B\":22,\"Fixture Partner C\":23,\"Fixture Partner D\":24,\"Fixture Partner E\":25,\"Fixture Partner F\":26,\"Fixture Partner G\":27},\"projectionRows\":[{\"name\":\"Fixture Jason\",\"score\":1},{\"name\":\"Fixture Fox\",\"score\":1},{\"name\":\"Fixture Andrew\",\"score\":0},{\"name\":\"Fixture Matt\",\"score\":0},{\"name\":\"Fixture Quiotee\",\"score\":0},{\"name\":\"Fixture Missing Tag\",\"score\":0}],\"tagLabels\":[\"Fixture Jason, starting tag #3, projected tag unavailable\",\"Fixture Fox, starting tag #6, projected tag unavailable\",\"Fixture Andrew, starting tag #10, projected tag unavailable\"]}}\n    at check (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:5:106)\n    at workflowSkins (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:24:1823)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:295"
+      "name": "skins-f9-scorecards 320px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=320, viewport=320"
+    },
+    {
+      "name": "skins-f9-scorecards 1440px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=1440, viewport=1440"
+    },
+    {
+      "name": "Excluded Skins tag shows only owned number, no projection arrow",
+      "status": "PASS",
+      "detail": "Fixture Quiotee\n#7"
+    },
+    {
+      "name": "Skins Back 9 score entry control visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins Back 9 score entry changes state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins Back 9 shows both doubles partners individually",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "skins-b9-scorecards 390px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "skins-b9-scorecards 320px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=320, viewport=320"
+    },
+    {
+      "name": "skins-b9-scorecards 1440px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=1440, viewport=1440"
+    },
+    {
+      "name": "Skins Back 9 live projection appears after saved score",
+      "status": "PASS",
+      "detail": "{\"backTagValues\":[\"#6 → #3\",\"#10 → #6\",\"#17 → #17\",\"#3 → #10\",\"#7\",\"#21 → #21\",\"#22 → #22\",\"#23 → #23\",\"#24 → #24\",\"#25 → #25\",\"#26 → #26\",\"#27 → #27\"],\"winners\":{\"10\":\"card_1_team_0\"},\"sync\":\"Staging sandbox • local saves only\"}"
+    },
+    {
+      "name": "Excluded Back 9 participant retains #7 without projection",
+      "status": "PASS",
+      "detail": "Fixture Quiotee\n#7"
+    },
+    {
+      "name": "Bag Tags control visible and accessible",
+      "status": "PASS",
+      "detail": "Open Bag Tags players and handoff"
+    },
+    {
+      "name": "Matrix quick control does not cover Bag Tags actions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "F9 departure handoff action appears after Front 9 score",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "F9 departure tag saved in local Round Tags draft",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Late tag correction after B9 began persists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "F9 physical handoff correction shows pending state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Bag Tags control visible and accessible",
+      "status": "PASS",
+      "detail": "Open Bag Tags players and handoff"
+    },
+    {
+      "name": "Matrix quick control does not cover Bag Tags actions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins late correction survives reload",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins forgotten exclusion survives reload",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "skins-setup 320px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=320, viewport=320"
+    },
+    {
+      "name": "skins-setup 1440px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=1440, viewport=1440"
+    },
+    {
+      "name": "Bag Tags control visible and accessible",
+      "status": "PASS",
+      "detail": "Manage Bag Tags"
+    },
+    {
+      "name": "Matrix quick control does not cover Bag Tags actions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins Standings Bag Tags button opens from this tab",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins Standings Bag Tags display exists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins Standings contains individual tag number",
+      "status": "PASS",
+      "detail": "PLAYER\tBAG TAG\nFixture Jason\t#2\nFixture Fox\t#6\nFixture Quiotee\t#7\nFixture Andrew"
+    },
+    {
+      "name": "Skins Standings Bag Tags is read-only",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "skins-standings 390px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "skins-standings 320px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=320, viewport=320"
+    },
+    {
+      "name": "skins-standings 1440px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=1440, viewport=1440"
     },
     {
       "name": "glow.html HTTP 200",
@@ -767,6 +922,526 @@
       ]
     },
     {
+      "surface": "skins-f9-scorecards",
+      "width": 320,
+      "viewport": 320,
+      "document": 320,
+      "body": 320,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 308,
+          "scrollWidth": 1087,
+          "clientWidth": 308,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 308,
+          "scrollWidth": 1086,
+          "clientWidth": 306,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1086,
+          "scrollWidth": 1086,
+          "clientWidth": 1086,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 308,
+          "scrollWidth": 1087,
+          "clientWidth": 308,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 308,
+          "scrollWidth": 1086,
+          "clientWidth": 306,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1086,
+          "scrollWidth": 1086,
+          "clientWidth": 1086,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "skins-f9-scorecards",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 1240,
+          "scrollWidth": 1331,
+          "clientWidth": 1238,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 1238,
+          "scrollWidth": 1330,
+          "clientWidth": 1236,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1330,
+          "scrollWidth": 1330,
+          "clientWidth": 1330,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 1240,
+          "scrollWidth": 1331,
+          "clientWidth": 1238,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 1238,
+          "scrollWidth": 1330,
+          "clientWidth": 1236,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1330,
+          "scrollWidth": 1330,
+          "clientWidth": 1330,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "skins-b9-scorecards",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 378,
+          "scrollWidth": 1087,
+          "clientWidth": 378,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 378,
+          "scrollWidth": 1086,
+          "clientWidth": 376,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1086,
+          "scrollWidth": 1086,
+          "clientWidth": 1086,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 378,
+          "scrollWidth": 1087,
+          "clientWidth": 378,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 378,
+          "scrollWidth": 1086,
+          "clientWidth": 376,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1086,
+          "scrollWidth": 1086,
+          "clientWidth": 1086,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "skins-b9-scorecards",
+      "width": 320,
+      "viewport": 320,
+      "document": 320,
+      "body": 320,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 308,
+          "scrollWidth": 1087,
+          "clientWidth": 308,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 308,
+          "scrollWidth": 1086,
+          "clientWidth": 306,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1086,
+          "scrollWidth": 1086,
+          "clientWidth": 1086,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 308,
+          "scrollWidth": 1087,
+          "clientWidth": 308,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 308,
+          "scrollWidth": 1086,
+          "clientWidth": 306,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1086,
+          "scrollWidth": 1086,
+          "clientWidth": 1086,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "skins-b9-scorecards",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 1240,
+          "scrollWidth": 1331,
+          "clientWidth": 1238,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 1238,
+          "scrollWidth": 1330,
+          "clientWidth": 1236,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1330,
+          "scrollWidth": 1330,
+          "clientWidth": 1330,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 1240,
+          "scrollWidth": 1331,
+          "clientWidth": 1238,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 1238,
+          "scrollWidth": 1330,
+          "clientWidth": 1236,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1330,
+          "scrollWidth": 1330,
+          "clientWidth": 1330,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "skins-setup",
+      "width": 320,
+      "viewport": 320,
+      "document": 320,
+      "body": 320,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "skins-setup",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "skins-standings",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "skins-standings",
+      "width": 320,
+      "viewport": 320,
+      "document": 320,
+      "body": 320,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "skins-standings",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
       "surface": "glow-inventory",
       "width": 390,
       "viewport": 390,
@@ -1146,6 +1821,16 @@
     "skins-f9-scorecards-390.png",
     "skins-f9-scorecards-320.png",
     "skins-f9-scorecards-1440.png",
+    "skins-f9-scorecards-320.png",
+    "skins-f9-scorecards-1440.png",
+    "skins-b9-scorecards-390.png",
+    "skins-b9-scorecards-320.png",
+    "skins-b9-scorecards-1440.png",
+    "skins-setup-320.png",
+    "skins-setup-1440.png",
+    "skins-standings-390.png",
+    "skins-standings-320.png",
+    "skins-standings-1440.png",
     "glow-inventory-390.png",
     "glow-scorecards-390.png",
     "glow-standings-390.png",
@@ -1160,16 +1845,16 @@
     "scenario10-pending-1440.png"
   ],
   "browserErrors": [],
-  "blockedRemoteRequests": 10,
+  "blockedRemoteRequests": 13,
   "blockedRemoteWrites": 0,
   "blockedRpcCalls": [],
   "productionWrites": 0,
   "browserVersion": "153.0.8010.12",
   "externalNetworkPolicy": {
-    "blockedRequests": 10,
+    "blockedRequests": 13,
     "blockedWrites": 0,
     "productionWrites": 0
   },
-  "failures": 2,
-  "status": "FAIL"
+  "failures": 0,
+  "status": "PASS"
 }
