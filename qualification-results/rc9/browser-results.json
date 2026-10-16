@@ -103,6 +103,11 @@
       "detail": "document=390, viewport=390"
     },
     {
+      "name": "Skins Players prefilled tag remains visible after mobile reflow",
+      "status": "PASS",
+      "detail": "2"
+    },
+    {
       "name": "Skins inline tag correction persisted to event draft",
       "status": "PASS",
       "detail": ""
@@ -394,6 +399,46 @@
     },
     {
       "name": "Glow partner 2 starting tag field visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow partner 1 official starting tag prefilled",
+      "status": "PASS",
+      "detail": "2"
+    },
+    {
+      "name": "Glow partner 2 official starting tag prefilled",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "name": "glow-players 390px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "Glow partner tags remain prefilled after 390px reflow",
+      "status": "PASS",
+      "detail": "[\"2\",\"6\"]"
+    },
+    {
+      "name": "glow-players 320px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=320, viewport=320"
+    },
+    {
+      "name": "Glow partner tags remain prefilled after 320px reflow",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "glow-players 1440px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=1440, viewport=1440"
+    },
+    {
+      "name": "Glow partner tags remain prefilled after desktop reflow",
       "status": "PASS",
       "detail": ""
     },
@@ -1422,6 +1467,78 @@
       ]
     },
     {
+      "surface": "glow-players",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-table simple-sheet",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "glow-players",
+      "width": 320,
+      "viewport": 320,
+      "document": 320,
+      "body": 320,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-table simple-sheet",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "glow-players",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-table simple-sheet",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
       "surface": "glow-inventory",
       "width": 390,
       "viewport": 390,
@@ -1811,6 +1928,9 @@
     "skins-standings-390.png",
     "skins-standings-320.png",
     "skins-standings-1440.png",
+    "glow-players-390.png",
+    "glow-players-320.png",
+    "glow-players-1440.png",
     "glow-inventory-390.png",
     "glow-scorecards-390.png",
     "glow-standings-390.png",
