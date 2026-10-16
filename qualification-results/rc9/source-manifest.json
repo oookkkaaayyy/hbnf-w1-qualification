@@ -76,13 +76,13 @@
     },
     {
       "path": "rc9-browser/site/matrix-quick-controls.js",
-      "source_sha256": "d2033388792924049e855e9d71c15d56d8600061c9ef9fd8dcfaa6079e5f964c",
-      "ci_sha256": "cdeaea07c945eb30a571c3a3e0eea3c97db7518a07c4c3d2984d74cfe8a660b7",
-      "source_bytes": 8017,
-      "ci_bytes": 8002,
+      "source_sha256": "02b4d2f93da7d6a3688a002b9e700f13cb35379e34c6b21adec6030528105787",
+      "ci_sha256": "0fa24ca8d725ae4e311933d6347c26bd2ed09e800951ae7442f4deefe6736e46",
+      "source_bytes": 8108,
+      "ci_bytes": 8093,
       "ci_transformations": [
         "production Supabase hostname replaced by inert local-only origin",
-        "hide floating Matrix launcher/backdrop while Bag Tags dialog is open after browser-visible footer obstruction"
+        "hide Matrix floating control while Bag Tags dialog is open and on Skins/Glow scorecards to prevent essential action/tag obstruction"
       ]
     },
     {
@@ -103,6 +103,14 @@
         "synthetic-only player/tag fixtures",
         "Scenario 10 pending-handoff fixture uses stored finalization response shape"
       ]
+    },
+    {
+      "path": "rc9-browser/site/apple-touch-icon.png",
+      "source_sha256": "cb9d1f7369410104e1181202b93f184c1a9c897f723b072f5679ea3d2855ae70",
+      "ci_sha256": "cb9d1f7369410104e1181202b93f184c1a9c897f723b072f5679ea3d2855ae70",
+      "source_bytes": 420100,
+      "ci_bytes": 420100,
+      "ci_transformations": []
     }
   ],
   "fixtureSanitization": [
@@ -114,7 +122,7 @@
   ],
   "ci_archive": {
     "path": "rc9-browser/rc9-site-fixture.tar.gz",
-    "sha256": "90ea24be5b6970c267c130f9c9d5ca307bb1789bf5ab36a458d928ef0232b40e",
-    "bytes": 135670
+    "sha256": "3db60b6fce0abc78aa28902f82c0037e65b4a0d4a5ebd10a4b570639efe482fb",
+    "bytes": 530491
   }
 }

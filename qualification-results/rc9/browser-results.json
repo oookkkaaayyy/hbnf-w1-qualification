@@ -45,8 +45,8 @@
       },
       {
         "path": "rc9-browser/site/matrix-quick-controls.js",
-        "source_sha256": "d2033388792924049e855e9d71c15d56d8600061c9ef9fd8dcfaa6079e5f964c",
-        "ci_sha256": "cdeaea07c945eb30a571c3a3e0eea3c97db7518a07c4c3d2984d74cfe8a660b7"
+        "source_sha256": "02b4d2f93da7d6a3688a002b9e700f13cb35379e34c6b21adec6030528105787",
+        "ci_sha256": "0fa24ca8d725ae4e311933d6347c26bd2ed09e800951ae7442f4deefe6736e46"
       },
       {
         "path": "rc9-browser/site/bag-tags-prominence.js",
@@ -57,6 +57,11 @@
         "path": "rc9-browser/site/w1-preview-adapter.js",
         "source_sha256": "9d42bbd48caba792d60452df95634118b44b4b1ace7c332404f8cddf164f8c42",
         "ci_sha256": "4b17635c6f87dc8db3183cb4cd919c9367f900a562389ad046ff584915a2b990"
+      },
+      {
+        "path": "rc9-browser/site/apple-touch-icon.png",
+        "source_sha256": "cb9d1f7369410104e1181202b93f184c1a9c897f723b072f5679ea3d2855ae70",
+        "ci_sha256": "cb9d1f7369410104e1181202b93f184c1a9c897f723b072f5679ea3d2855ae70"
       }
     ]
   },
@@ -148,12 +153,32 @@
       "detail": "document=390, viewport=390"
     },
     {
+      "name": "Skins scorecard tags are not occluded by floating Matrix control",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Bag Tags control visible and accessible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Matrix quick control does not cover Bag Tags actions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins Scorecards Bag Tags opens from this tab",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
       "name": "Skins Front 9 score entry control visible",
       "status": "PASS",
       "detail": ""
     },
     {
-      "name": "Skins Front 9 score entry changes state",
+      "name": "Skins Front 9 score entry changes state through an actual click",
       "status": "PASS",
       "detail": ""
     },
@@ -164,43 +189,13 @@
     },
     {
       "name": "Skins Front 9 live projection appears after saved score",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "skins-f9-scorecards 390px no page-level horizontal overflow",
-      "status": "PASS",
-      "detail": "document=390, viewport=390"
-    },
-    {
-      "name": "Excluded Skins tag shows only owned number, no projection arrow",
-      "status": "PASS",
-      "detail": "Fixture Quiotee\n#7"
-    },
-    {
-      "name": "Skins Back 9 score entry control visible",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "Skins Back 9 score entry changes state",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "Skins Back 9 shows both doubles partners individually",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "Skins Back 9 live projection appears after saved score",
       "status": "FAIL",
       "detail": ""
     },
     {
       "name": "Skins workflow",
       "status": "FAIL",
-      "detail": "Error: Skins Back 9 live projection appears after saved score: assertion failed\n    at check (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:5:106)\n    at workflowSkins (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:26:426)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:295"
+      "detail": "Error: Skins Front 9 live projection appears after saved score: assertion failed\n    at check (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:5:106)\n    at workflowSkins (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:24:479)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:295"
     },
     {
       "name": "glow.html HTTP 200",
@@ -268,6 +263,26 @@
       "detail": "document=390, viewport=390"
     },
     {
+      "name": "Glow scorecard tags are not occluded by floating Matrix control",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Bag Tags control visible and accessible",
+      "status": "PASS",
+      "detail": "Bag Tags"
+    },
+    {
+      "name": "Matrix quick control does not cover Bag Tags actions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow Scorecards Bag Tags opens from this tab",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
       "name": "Glow Scorecards render individual doubles partners with tags",
       "status": "PASS",
       "detail": ""
@@ -296,6 +311,21 @@
       "name": "glow-scorecards 390px no page-level horizontal overflow",
       "status": "PASS",
       "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "Bag Tags control visible and accessible",
+      "status": "PASS",
+      "detail": "Manage Bag Tags"
+    },
+    {
+      "name": "Matrix quick control does not cover Bag Tags actions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow Standings Bag Tags button opens from this tab",
+      "status": "PASS",
+      "detail": ""
     },
     {
       "name": "Glow Standings Bag Tags display exists",
@@ -561,58 +591,6 @@
           "width": 0,
           "scrollWidth": 0,
           "clientWidth": 0,
-          "overflowX": "visible"
-        }
-      ]
-    },
-    {
-      "surface": "skins-f9-scorecards",
-      "width": 390,
-      "viewport": 390,
-      "document": 390,
-      "body": 390,
-      "overflow": false,
-      "scorecardWraps": [
-        {
-          "class": "scorecard-wrap",
-          "width": 378,
-          "scrollWidth": 1087,
-          "clientWidth": 378,
-          "overflowX": "auto"
-        },
-        {
-          "class": "scorecard-card",
-          "width": 378,
-          "scrollWidth": 1086,
-          "clientWidth": 376,
-          "overflowX": "visible"
-        },
-        {
-          "class": "scorecard-table",
-          "width": 1086,
-          "scrollWidth": 1086,
-          "clientWidth": 1086,
-          "overflowX": "visible"
-        },
-        {
-          "class": "scorecard-wrap",
-          "width": 378,
-          "scrollWidth": 1087,
-          "clientWidth": 378,
-          "overflowX": "auto"
-        },
-        {
-          "class": "scorecard-card",
-          "width": 378,
-          "scrollWidth": 1086,
-          "clientWidth": 376,
-          "overflowX": "visible"
-        },
-        {
-          "class": "scorecard-table",
-          "width": 1086,
-          "scrollWidth": 1086,
-          "clientWidth": 1086,
           "overflowX": "visible"
         }
       ]
@@ -994,7 +972,6 @@
     "skins-setup-390.png",
     "skins-review-390.png",
     "skins-inventory-390.png",
-    "skins-f9-scorecards-390.png",
     "glow-inventory-390.png",
     "glow-scorecards-390.png",
     "glow-standings-390.png",
