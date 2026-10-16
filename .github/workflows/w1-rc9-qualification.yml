@@ -41,6 +41,7 @@ jobs:
       PGPORT: '5432'
       PGUSER: postgres
       PGPASSWORD: postgres
+      POSTGRES_PASSWORD: postgres
       PGDATABASE: postgres
     steps:
       - name: Checkout isolated qualification branch
