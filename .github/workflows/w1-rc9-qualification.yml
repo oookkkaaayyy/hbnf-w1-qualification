@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: hbnf-w1-rc9-qualification
@@ -52,11 +52,12 @@ jobs:
       - name: Verify RC9 sanitized source identity and no credential material
         run: |
           node -e "const m=require('./rc9-browser/source-manifest.json');if(m.candidate!=='RC9')process.exit(1);console.log(JSON.stringify({candidate:m.candidate,sourceFiles:m.files.map(f=>({path:f.path,source_sha256:f.source_sha256,ci_sha256:f.ci_sha256})),sanitization:m.fixtureSanitization},null,2))"
-          if rg -n 'https://[A-Za-z0-9-]+\.supabase\.co|service_role|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.' rc9-browser/site; then
+          if grep -RInE 'https://[A-Za-z0-9-]+\.supabase\.co|service_role|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.' rc9-browser/site; then
             echo 'Credential or production endpoint scan failed.'
             exit 1
           fi
       - name: Exercise actual RC9 Skins and Glow UI in isolated Chromium
+        continue-on-error: true
         run: node rc9-browser/tests/qualify.js
       - name: Create isolated HBNF database schema and roles
         run: psql -X -v ON_ERROR_STOP=1 -f qualification/schema.sql
@@ -106,13 +107,24 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f qualification/tag_challenge_rollback_check.sql
           psql -X -v ON_ERROR_STOP=1 -f qualification/rollback/rc7_safe_application_rollback.sql
           psql -X -v ON_ERROR_STOP=1 -f qualification/rollback-check.sql
-      - name: Upload browser screenshots and machine-readable results
+      - name: Preserve qualification evidence in isolated branch
+        if: always() && hashFiles('rc9-browser/artifacts/browser-results.json') != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qualification-results/rc9
+          cp rc9-browser/artifacts/browser-results.json qualification-results/rc9/browser-results.json
+          if [ -d rc9-browser/artifacts/screenshots ]; then cp -R rc9-browser/artifacts/screenshots qualification-results/rc9/; fi
+          cp rc9-browser/source-manifest.json qualification-results/rc9/source-manifest.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification-results/rc9
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record RC9 browser qualification evidence'
+            git push origin HEAD:w1-rc9-browser-qualification
+          fi
+      - name: Require browser qualification to pass
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: hbnf-w1-rc9-qualification
-          path: |
-            rc9-browser/artifacts/browser-results.json
-            rc9-browser/artifacts/screenshots/*.png
-          if-no-files-found: warn
-          retention-days: 7
+        shell: bash
+        run: |
+          node -e "const r=require('./rc9-browser/artifacts/browser-results.json'); console.log(JSON.stringify({status:r.status,failures:r.checks.filter(x=>x.status==='FAIL'),errors:r.browserErrors},null,2)); if(r.status!=='PASS')process.exit(1)"
