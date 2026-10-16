@@ -52,7 +52,14 @@ jobs:
         run: cd rc9-browser && npm install --no-save --ignore-scripts playwright@1.63.0
       - name: Verify RC9 sanitized source identity and no credential material
         run: |
-          node -e "const m=require('./rc9-browser/source-manifest.json');if(m.candidate!=='RC9')process.exit(1);console.log(JSON.stringify({candidate:m.candidate,sourceFiles:m.files.map(f=>({path:f.path,source_sha256:f.source_sha256,ci_sha256:f.ci_sha256})),sanitization:m.fixtureSanitization},null,2))"
+          node - <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),m=require('./rc9-browser/source-manifest.json');
+          const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+          if(m.candidate!=='RC9')throw Error('unexpected source candidate');
+          const archive=hash('rc9-browser/rc9-site-fixture.tar.gz');if(archive!==m.ci_archive.sha256)throw Error('site archive hash mismatch');
+          for(const f of m.files){const actual=hash(path.join('rc9-browser/site',path.basename(f.path)));if(actual!==f.ci_sha256)throw Error(`CI source hash mismatch: ${f.path}`)}
+          console.log(JSON.stringify({candidate:m.candidate,sourceFiles:m.files.map(f=>({path:f.path,source_sha256:f.source_sha256,ci_sha256:f.ci_sha256})),archive,m.ci_archive,sanitization:m.fixtureSanitization},null,2));
+          NODE
           if grep -RInE 'https://[A-Za-z0-9-]+\.supabase\.co|service_role|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.' rc9-browser/site; then
             echo 'Credential or production endpoint scan failed.'
             exit 1
