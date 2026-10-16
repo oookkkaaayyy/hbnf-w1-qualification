@@ -58,7 +58,7 @@ jobs:
           if(m.candidate!=='RC9')throw Error('unexpected source candidate');
           const archive=hash('rc9-browser/rc9-site-fixture.tar.gz');if(archive!==m.ci_archive.sha256)throw Error('site archive hash mismatch');
           for(const f of m.files){const actual=hash(path.join('rc9-browser/site',path.basename(f.path)));if(actual!==f.ci_sha256)throw Error(`CI source hash mismatch: ${f.path}`)}
-          console.log(JSON.stringify({candidate:m.candidate,sourceFiles:m.files.map(f=>({path:f.path,source_sha256:f.source_sha256,ci_sha256:f.ci_sha256})),archive,m.ci_archive,sanitization:m.fixtureSanitization},null,2));
+          console.log(JSON.stringify({candidate:m.candidate,sourceFiles:m.files.map(f=>({path:f.path,source_sha256:f.source_sha256,ci_sha256:f.ci_sha256})),archive,archiveInfo:m.ci_archive,sanitization:m.fixtureSanitization},null,2));
           NODE
           if grep -RInE 'https://[A-Za-z0-9-]+\.supabase\.co|service_role|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.' rc9-browser/site; then
             echo 'Credential or production endpoint scan failed.'
