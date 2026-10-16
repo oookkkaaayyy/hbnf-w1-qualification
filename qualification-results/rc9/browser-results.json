@@ -388,6 +388,16 @@
       "detail": ""
     },
     {
+      "name": "Glow Players modal visibly prefills Jason current tag",
+      "status": "PASS",
+      "detail": "2"
+    },
+    {
+      "name": "Glow Players modal visibly prefills Fox current tag",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
       "name": "Glow inline tags exist for both partners",
       "status": "PASS",
       "detail": ""
