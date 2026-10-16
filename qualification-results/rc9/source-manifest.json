@@ -1,0 +1,119 @@
+{
+  "candidate": "RC9",
+  "basedOnCheckpoint": "HBNF-W1-Runner-Review-RC8-Headless-Visual-20261015.zip",
+  "files": [
+    {
+      "path": "rc9-browser/site/skins.html",
+      "source_sha256": "f1bedb4d85be9e6cfbfc7f7415b7bbaf7cdf5764f22ce6e1cccfd4fbef602535",
+      "ci_sha256": "b17c59565016ce6ebbc8166758c4c6e348cfab4b55ddd10a2eb9e197c394eef0",
+      "source_bytes": 196893,
+      "ci_bytes": 196619,
+      "ci_transformations": [
+        "BAG_TAG_DEFAULTS=[]",
+        "remote fonts/xlsx blocked by runner route; image data URI reduced to inert pixel"
+      ]
+    },
+    {
+      "path": "rc9-browser/site/glow.html",
+      "source_sha256": "b2939f786f534de61bce4ed1136cc41b5790f245a91a5eab8272a2bb89bc0ae6",
+      "ci_sha256": "6cdca6b98ccc373d0379e20ab0b5c408a5d5007a884696fb469a84b94209348f",
+      "source_bytes": 1588334,
+      "ci_bytes": 206843,
+      "ci_transformations": [
+        "BAG_TAG_DEFAULTS=[]",
+        "GLOW_LEGACY_DATA synthetic-empty fixture",
+        "legacy player alias list removed for synthetic fixture",
+        "remote fonts/xlsx blocked by runner route; image data URI reduced to inert pixel"
+      ]
+    },
+    {
+      "path": "rc9-browser/site/index.html",
+      "source_sha256": "da98dbc490d4942eb1bbf779fa64d6352c9ccc80ebc9f97ef15d12dae580244f",
+      "ci_sha256": "da98dbc490d4942eb1bbf779fa64d6352c9ccc80ebc9f97ef15d12dae580244f",
+      "source_bytes": 1797,
+      "ci_bytes": 1797,
+      "ci_transformations": []
+    },
+    {
+      "path": "rc9-browser/site/round-tags.js",
+      "source_sha256": "347b90aec5f47ff3c7a5bca3824848d47c92104dbfa3fa32e5ab78e7afecf0e4",
+      "ci_sha256": "347b90aec5f47ff3c7a5bca3824848d47c92104dbfa3fa32e5ab78e7afecf0e4",
+      "source_bytes": 124808,
+      "ci_bytes": 124808,
+      "ci_transformations": []
+    },
+    {
+      "path": "rc9-browser/site/skins-start-tags.js",
+      "source_sha256": "1858b29ede80be9aadb397f0a1e96cfbf34236bc982435dec98f9783c175f14c",
+      "ci_sha256": "1858b29ede80be9aadb397f0a1e96cfbf34236bc982435dec98f9783c175f14c",
+      "source_bytes": 13550,
+      "ci_bytes": 13550,
+      "ci_transformations": []
+    },
+    {
+      "path": "rc9-browser/site/skins-tag-tracker.js",
+      "source_sha256": "0e029fc93896f3971240d721a9f1d95eb1c378d2dc47e663d70bfbca4d2951f8",
+      "ci_sha256": "0e029fc93896f3971240d721a9f1d95eb1c378d2dc47e663d70bfbca4d2951f8",
+      "source_bytes": 24403,
+      "ci_bytes": 24403,
+      "ci_transformations": []
+    },
+    {
+      "path": "rc9-browser/site/skins-tag-projection-modal.js",
+      "source_sha256": "9268e0257f170ea46f48b9d58c018a9e2282fe2f5de4e86457148db5ace6cd35",
+      "ci_sha256": "9268e0257f170ea46f48b9d58c018a9e2282fe2f5de4e86457148db5ace6cd35",
+      "source_bytes": 5323,
+      "ci_bytes": 5323,
+      "ci_transformations": []
+    },
+    {
+      "path": "rc9-browser/site/skins-ux-polish.js",
+      "source_sha256": "075f8a682aa87f0b8e06b3c3011b106abd8f35798c2a4f39eb7be33afeefb3bd",
+      "ci_sha256": "075f8a682aa87f0b8e06b3c3011b106abd8f35798c2a4f39eb7be33afeefb3bd",
+      "source_bytes": 6957,
+      "ci_bytes": 6957,
+      "ci_transformations": []
+    },
+    {
+      "path": "rc9-browser/site/matrix-quick-controls.js",
+      "source_sha256": "bf00fb02c68e630f62ac727d721b6e2bdb638bf6fb5d9c6a509f776fa98b8ec3",
+      "ci_sha256": "53d11743c1c8b53761e97f0bd23e4c2dfbfa90b8ff9dcc8b0abcd8061e1164c5",
+      "source_bytes": 7888,
+      "ci_bytes": 7873,
+      "ci_transformations": [
+        "production Supabase hostname replaced by inert local-only origin"
+      ]
+    },
+    {
+      "path": "rc9-browser/site/bag-tags-prominence.js",
+      "source_sha256": "e4db42185d987e72abe79ec181efad160ba176067eebdcae77a45b3814d811ce",
+      "ci_sha256": "e4db42185d987e72abe79ec181efad160ba176067eebdcae77a45b3814d811ce",
+      "source_bytes": 3912,
+      "ci_bytes": 3912,
+      "ci_transformations": []
+    },
+    {
+      "path": "rc9-browser/site/w1-preview-adapter.js",
+      "source_sha256": "9d42bbd48caba792d60452df95634118b44b4b1ace7c332404f8cddf164f8c42",
+      "ci_sha256": "4b17635c6f87dc8db3183cb4cd919c9367f900a562389ad046ff584915a2b990",
+      "source_bytes": 11678,
+      "ci_bytes": 12184,
+      "ci_transformations": [
+        "synthetic-only player/tag fixtures",
+        "Scenario 10 pending-handoff fixture uses stored finalization response shape"
+      ]
+    }
+  ],
+  "fixtureSanitization": [
+    "replaced embedded participant default list with empty fallback (synthetic local storage fixture supplies test players)",
+    "replaced embedded Glow legacy payout/win/event dataset with an empty data shape; all application logic retained",
+    "replaced embedded raster data URI logos with one transparent fixture pixel",
+    "replaced any Supabase URL/key literal with inert local-only values",
+    "Playwright blocks all non-local requests; local adapter blocks RPC/function writes"
+  ],
+  "ci_archive": {
+    "path": "rc9-browser/rc9-site-fixture.tar.gz",
+    "sha256": "0182b272b8cb6902869308434f223662e60215258a21d20049e1cee5be0746ca",
+    "bytes": 137577
+  }
+}

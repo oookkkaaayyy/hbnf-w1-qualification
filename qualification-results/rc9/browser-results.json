@@ -1,0 +1,339 @@
+{
+  "candidate": "RC9",
+  "sourceIdentity": {
+    "localRevision": "RC9 working tree; source has no immutable Git commit",
+    "files": [
+      {
+        "path": "rc9-browser/site/skins.html",
+        "source_sha256": "f1bedb4d85be9e6cfbfc7f7415b7bbaf7cdf5764f22ce6e1cccfd4fbef602535",
+        "ci_sha256": "b17c59565016ce6ebbc8166758c4c6e348cfab4b55ddd10a2eb9e197c394eef0"
+      },
+      {
+        "path": "rc9-browser/site/glow.html",
+        "source_sha256": "b2939f786f534de61bce4ed1136cc41b5790f245a91a5eab8272a2bb89bc0ae6",
+        "ci_sha256": "6cdca6b98ccc373d0379e20ab0b5c408a5d5007a884696fb469a84b94209348f"
+      },
+      {
+        "path": "rc9-browser/site/index.html",
+        "source_sha256": "da98dbc490d4942eb1bbf779fa64d6352c9ccc80ebc9f97ef15d12dae580244f",
+        "ci_sha256": "da98dbc490d4942eb1bbf779fa64d6352c9ccc80ebc9f97ef15d12dae580244f"
+      },
+      {
+        "path": "rc9-browser/site/round-tags.js",
+        "source_sha256": "347b90aec5f47ff3c7a5bca3824848d47c92104dbfa3fa32e5ab78e7afecf0e4",
+        "ci_sha256": "347b90aec5f47ff3c7a5bca3824848d47c92104dbfa3fa32e5ab78e7afecf0e4"
+      },
+      {
+        "path": "rc9-browser/site/skins-start-tags.js",
+        "source_sha256": "1858b29ede80be9aadb397f0a1e96cfbf34236bc982435dec98f9783c175f14c",
+        "ci_sha256": "1858b29ede80be9aadb397f0a1e96cfbf34236bc982435dec98f9783c175f14c"
+      },
+      {
+        "path": "rc9-browser/site/skins-tag-tracker.js",
+        "source_sha256": "0e029fc93896f3971240d721a9f1d95eb1c378d2dc47e663d70bfbca4d2951f8",
+        "ci_sha256": "0e029fc93896f3971240d721a9f1d95eb1c378d2dc47e663d70bfbca4d2951f8"
+      },
+      {
+        "path": "rc9-browser/site/skins-tag-projection-modal.js",
+        "source_sha256": "9268e0257f170ea46f48b9d58c018a9e2282fe2f5de4e86457148db5ace6cd35",
+        "ci_sha256": "9268e0257f170ea46f48b9d58c018a9e2282fe2f5de4e86457148db5ace6cd35"
+      },
+      {
+        "path": "rc9-browser/site/skins-ux-polish.js",
+        "source_sha256": "075f8a682aa87f0b8e06b3c3011b106abd8f35798c2a4f39eb7be33afeefb3bd",
+        "ci_sha256": "075f8a682aa87f0b8e06b3c3011b106abd8f35798c2a4f39eb7be33afeefb3bd"
+      },
+      {
+        "path": "rc9-browser/site/matrix-quick-controls.js",
+        "source_sha256": "bf00fb02c68e630f62ac727d721b6e2bdb638bf6fb5d9c6a509f776fa98b8ec3",
+        "ci_sha256": "53d11743c1c8b53761e97f0bd23e4c2dfbfa90b8ff9dcc8b0abcd8061e1164c5"
+      },
+      {
+        "path": "rc9-browser/site/bag-tags-prominence.js",
+        "source_sha256": "e4db42185d987e72abe79ec181efad160ba176067eebdcae77a45b3814d811ce",
+        "ci_sha256": "e4db42185d987e72abe79ec181efad160ba176067eebdcae77a45b3814d811ce"
+      },
+      {
+        "path": "rc9-browser/site/w1-preview-adapter.js",
+        "source_sha256": "9d42bbd48caba792d60452df95634118b44b4b1ace7c332404f8cddf164f8c42",
+        "ci_sha256": "4b17635c6f87dc8db3183cb4cd919c9367f900a562389ad046ff584915a2b990"
+      }
+    ]
+  },
+  "runner": "GitHub Actions / Playwright Chromium",
+  "checks": [
+    {
+      "name": "skins.html HTTP 200",
+      "status": "PASS",
+      "detail": "200"
+    },
+    {
+      "name": "skins.html local-only adapter active",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Bag Tags control visible and accessible",
+      "status": "PASS",
+      "detail": "Open Bag Tags players and handoff"
+    },
+    {
+      "name": "Skins Players screen heading visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins inline starting tag field present beside participant",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins initial tag is fixture #2",
+      "status": "PASS",
+      "detail": "2"
+    },
+    {
+      "name": "skins-setup 390px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "Skins inline tag correction persisted to event draft",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Forgotten tag option is available",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Forgotten tag remains #7 and is read-only",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Review handoff action visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins Review handoff view opens",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "skins-review 390px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "Manage inventory is secondary and reachable",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "name": "Skins workflow",
+      "status": "FAIL",
+      "detail": "Error: Manage inventory is secondary and reachable: assertion failed\n    at check (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:5:106)\n    at workflowSkins (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:22:54)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:295"
+    },
+    {
+      "name": "glow.html HTTP 200",
+      "status": "PASS",
+      "detail": "200"
+    },
+    {
+      "name": "glow.html local-only adapter active",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Bag Tags control visible and accessible",
+      "status": "PASS",
+      "detail": "Open Bag Tags players and handoff"
+    },
+    {
+      "name": "Glow Players screen heading visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow inline tags exist for both partners",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow partner 1 starting tag field visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow partner 2 starting tag field visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow partner tag corrections saved locally",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow Review handoff view opens",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow workflow",
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 7000ms exceeded.\nCall log:\n  - waiting for locator('[data-rt-body]').locator('[data-rt-inventory]')\n\n    at workflowGlow (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:35:200)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:331"
+    },
+    {
+      "name": "skins.html HTTP 200",
+      "status": "PASS",
+      "detail": "200"
+    },
+    {
+      "name": "skins.html local-only adapter active",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Bag Tags control visible and accessible",
+      "status": "PASS",
+      "detail": "Open Bag Tags players and handoff"
+    },
+    {
+      "name": "Scenario 10 workflow",
+      "status": "FAIL",
+      "detail": "locator.click: Timeout 7000ms exceeded.\nCall log:\n  - waiting for locator('[data-rt-review]')\n\n    at scenario10 (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:40:228)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:366"
+    },
+    {
+      "name": "No production network writes were sent",
+      "status": "PASS",
+      "detail": "blocked remote write attempts=0"
+    }
+  ],
+  "layouts": [
+    {
+      "surface": "skins-setup",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "skins-review",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "skins-setup-390.png",
+    "skins-review-390.png"
+  ],
+  "browserErrors": [],
+  "blockedRemoteRequests": 10,
+  "blockedRemoteWrites": 0,
+  "blockedRpcCalls": [],
+  "productionWrites": 0,
+  "browserVersion": "153.0.8010.12",
+  "externalNetworkPolicy": {
+    "blockedRequests": 10,
+    "blockedWrites": 0,
+    "productionWrites": 0
+  },
+  "failures": 4,
+  "status": "FAIL"
+}
