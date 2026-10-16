@@ -59,6 +59,8 @@ jobs:
       - name: Exercise actual RC9 Skins and Glow UI in isolated Chromium
         continue-on-error: true
         run: node rc9-browser/tests/qualify.js
+      - name: Install PostgreSQL client in the pinned browser container
+        run: apt-get update -qq && apt-get install -y --no-install-recommends postgresql-client
       - name: Create isolated HBNF database schema and roles
         run: psql -X -v ON_ERROR_STOP=1 -f qualification/schema.sql
       - name: Install established archived baseline RPCs
@@ -109,20 +111,9 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f qualification/rollback-check.sql
       - name: Preserve qualification evidence in isolated branch
         if: always() && hashFiles('rc9-browser/artifacts/browser-results.json') != ''
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p qualification-results/rc9
-          cp rc9-browser/artifacts/browser-results.json qualification-results/rc9/browser-results.json
-          if [ -d rc9-browser/artifacts/screenshots ]; then cp -R rc9-browser/artifacts/screenshots qualification-results/rc9/; fi
-          cp rc9-browser/source-manifest.json qualification-results/rc9/source-manifest.json
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add qualification-results/rc9
-          if ! git diff --cached --quiet; then
-            git commit -m 'Record RC9 browser qualification evidence'
-            git push origin HEAD:w1-rc9-browser-qualification
-          fi
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node rc9-browser/preserve-results.js
       - name: Require browser qualification to pass
         if: always()
         shell: bash
