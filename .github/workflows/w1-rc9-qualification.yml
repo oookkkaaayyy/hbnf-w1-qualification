@@ -4,8 +4,6 @@ on:
   push:
     branches: [w1-rc9-browser-qualification]
     paths:
-      - '.github/workflows/w1-rc9-qualification.yml'
-      - 'rc9-browser/**'
       - 'qualification/database/**'
   workflow_dispatch:
 
