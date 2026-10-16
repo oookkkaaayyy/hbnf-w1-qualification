@@ -1,0 +1,1 @@
+{"name":"hbnf-w1-rc9-browser-qualification","private":true,"version":"0.0.0","description":"Isolated browser qualification for the RC9 candidate","dependencies":{"playwright":"1.63.0"}}

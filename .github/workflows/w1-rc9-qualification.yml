@@ -1,0 +1,118 @@
+name: HBNF W1 RC9 browser and PostgreSQL qualification
+
+on:
+  push:
+    branches: [w1-rc9-browser-qualification]
+    paths:
+      - '.github/workflows/w1-rc9-qualification.yml'
+      - 'rc9-browser/**'
+      - 'qualification/database/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hbnf-w1-rc9-qualification
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGHOST: postgres
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+    steps:
+      - name: Checkout isolated qualification branch
+        uses: actions/checkout@v4
+      - name: Expand sanitized RC9 app sources for the runner
+        run: mkdir -p rc9-browser/site && tar -xzf rc9-browser/rc9-site-fixture.tar.gz -C rc9-browser/site
+      - name: Install pinned Playwright package matching the browser image
+        run: cd rc9-browser && npm install --no-save --ignore-scripts playwright@1.63.0
+      - name: Verify RC9 sanitized source identity and no credential material
+        run: |
+          node -e "const m=require('./rc9-browser/source-manifest.json');if(m.candidate!=='RC9')process.exit(1);console.log(JSON.stringify({candidate:m.candidate,sourceFiles:m.files.map(f=>({path:f.path,source_sha256:f.source_sha256,ci_sha256:f.ci_sha256})),sanitization:m.fixtureSanitization},null,2))"
+          if rg -n 'https://[A-Za-z0-9-]+\.supabase\.co|service_role|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.' rc9-browser/site; then
+            echo 'Credential or production endpoint scan failed.'
+            exit 1
+          fi
+      - name: Exercise actual RC9 Skins and Glow UI in isolated Chromium
+        run: node rc9-browser/tests/qualify.js
+      - name: Create isolated HBNF database schema and roles
+        run: psql -X -v ON_ERROR_STOP=1 -f qualification/schema.sql
+      - name: Install established archived baseline RPCs
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f qualification/legacy/add-current-tag-holder-rpc.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/legacy/fix-round-tags-finalization-available-pool.sql
+      - name: Apply previously qualified W1 lifecycle migrations
+        run: |
+          psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/w1_tag_revision_order.sql
+          psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/inline_back_start_tag.sql
+          psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/w1_event_identity.sql
+          psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/migration/w1_tag_challenge.sql
+      - name: Reuse existing lifecycle, revision, cross-event and Scenario 10 PostgreSQL tests
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f qualification/lifecycle.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/no-login.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/event_identity.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/tag_challenge.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/database/tests/corrective-handoff-pending.sql
+      - name: Apply and test the exact RC9 Front 9 departure draft migration
+        run: |
+          psql --single-transaction -X -v ON_ERROR_STOP=1 -f qualification/database/migrations/20261016_w1_f9_departure_handoff.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/database/tests/f9-departure-draft.sql
+      - name: Verify guarded rollback and restore isolated baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          rollback=qualification/database/rollback/rollback_w1_f9_departure_handoff.sql
+          log=/tmp/rc9-rollback-guard.log
+          if psql -X -v ON_ERROR_STOP=1 -f "$rollback" >"$log" 2>&1; then
+            echo 'Rollback unexpectedly discarded a saved physical handoff.'
+            exit 1
+          fi
+          if ! grep -q 'Rollback blocked: Front 9 physical handoff records exist' "$log"; then
+            cat "$log"
+            echo 'Rollback failed for a reason other than its data-preservation guard.'
+            exit 1
+          fi
+          psql -X -v ON_ERROR_STOP=1 -c "update public.hbnf_round_tag_entries set front_handoff_tag_number=null where front_handoff_tag_number is not null"
+          psql --single-transaction -X -v ON_ERROR_STOP=1 -f "$rollback"
+          psql -X -v ON_ERROR_STOP=1 -f qualification/database/tests/f9-rollback-check.sql
+      - name: Reuse established concurrent stale-finalization and safe rollback tests
+        run: |
+          bash qualification/concurrency.sh
+          psql -X -v ON_ERROR_STOP=1 -f qualification/rollback/rollback_w1_tag_challenge.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/tag_challenge_rollback_check.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/rollback/rc7_safe_application_rollback.sql
+          psql -X -v ON_ERROR_STOP=1 -f qualification/rollback-check.sql
+      - name: Upload browser screenshots and machine-readable results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hbnf-w1-rc9-qualification
+          path: |
+            rc9-browser/artifacts/browser-results.json
+            rc9-browser/artifacts/screenshots/*.png
+          if-no-files-found: warn
+          retention-days: 7
