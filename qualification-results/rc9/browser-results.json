@@ -128,14 +128,24 @@
       "detail": "document=390, viewport=390"
     },
     {
-      "name": "Manage inventory is secondary and reachable",
-      "status": "FAIL",
+      "name": "Manage inventory is secondary and reachable from Players",
+      "status": "PASS",
       "detail": ""
+    },
+    {
+      "name": "Skins inventory view opens",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "skins-inventory 390px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
     },
     {
       "name": "Skins workflow",
       "status": "FAIL",
-      "detail": "Error: Manage inventory is secondary and reachable: assertion failed\n    at check (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:5:106)\n    at workflowSkins (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:22:54)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:295"
+      "detail": "locator.click: Timeout 7000ms exceeded.\nCall log:\n  - waiting for locator('[data-rt-close-footer]')\n    - locator resolved to <button type=\"button\" data-rt-close-footer=\"\">Close</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" class=\"hbnf-mq-launch\" aria-label=\"Open Matrix quick controls\">MATRIX</button> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" class=\"hbnf-mq-launch\" aria-label=\"Open Matrix quick controls\">MATRIX</button> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    13 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <button type=\"button\" class=\"hbnf-mq-launch\" aria-label=\"Open Matrix quick controls\">MATRIX</button> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n\n    at workflowSkins (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:23:185)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:295"
     },
     {
       "name": "glow.html HTTP 200",
@@ -183,9 +193,24 @@
       "detail": ""
     },
     {
+      "name": "Glow returns from Review to Players",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow Manage inventory view opens",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "glow-inventory 390px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
       "name": "Glow workflow",
       "status": "FAIL",
-      "detail": "locator.click: Timeout 7000ms exceeded.\nCall log:\n  - waiting for locator('[data-rt-body]').locator('[data-rt-inventory]')\n\n    at workflowGlow (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:35:200)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:331"
+      "detail": "locator.click: Timeout 7000ms exceeded.\nCall log:\n  - waiting for locator('[data-page=\"scoringPage\"]').first()\n    - locator resolved to <button class=\"nav-btn\" data-page=\"scoringPage\">Scorecards</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main class=\"rt-body\" data-rt-body=\"\">…</main> from <div class=\"open\" role=\"dialog\" aria-modal=\"true\" id=\"hbnfRoundTagsModal\" aria-label=\"Round Tags\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main class=\"rt-body\" data-rt-body=\"\">…</main> from <div class=\"open\" role=\"dialog\" aria-modal=\"true\" id=\"hbnfRoundTagsModal\" aria-label=\"Round Tags\">…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    - waiting for element to be visible, enabled and stable\n    - element is not stable\n  3 × retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"open\" role=\"dialog\" aria-modal=\"true\" id=\"hbnfRoundTagsModal\" aria-label=\"Round Tags\">…</div> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main class=\"rt-body\" data-rt-body=\"\">…</main> from <div class=\"open\" role=\"dialog\" aria-modal=\"true\" id=\"hbnfRoundTagsModal\" aria-label=\"Round Tags\">…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main class=\"rt-body\" data-rt-body=\"\">…</main> from <div class=\"open\" role=\"dialog\" aria-modal=\"true\" id=\"hbnfRoundTagsModal\" aria-label=\"Round Tags\">…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"open\" role=\"dialog\" aria-modal=\"true\" id=\"hbnfRoundTagsModal\" aria-label=\"Round Tags\">…</div> intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n\n    at nav (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:11:181)\n    at async workflowGlow (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:36:2)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:331"
     },
     {
       "name": "skins.html HTTP 200",
@@ -203,9 +228,29 @@
       "detail": "Open Bag Tags players and handoff"
     },
     {
+      "name": "Scenario 10 opens finalized correction as Handoff pending",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Scenario 10 requires physical handoff confirmation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Scenario 10 confirmation cannot change official holders in local preview",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Scenario 10 backend RPC remains blocked in local preview",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
       "name": "Scenario 10 workflow",
       "status": "FAIL",
-      "detail": "locator.click: Timeout 7000ms exceeded.\nCall log:\n  - waiting for locator('[data-rt-review]')\n\n    at scenario10 (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:40:228)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:366"
+      "detail": "Error: Scenario 10 backend RPC remains blocked in local preview: assertion failed\n    at check (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:5:106)\n    at scenario10 (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:40:965)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:366"
     },
     {
       "name": "No production network writes were sent",
@@ -317,11 +362,89 @@
           "overflowX": "visible"
         }
       ]
+    },
+    {
+      "surface": "skins-inventory",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "glow-inventory",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-table simple-sheet",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
     }
   ],
   "screenshots": [
     "skins-setup-390.png",
-    "skins-review-390.png"
+    "skins-review-390.png",
+    "skins-inventory-390.png",
+    "glow-inventory-390.png"
   ],
   "browserErrors": [],
   "blockedRemoteRequests": 10,
