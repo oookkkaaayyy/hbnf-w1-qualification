@@ -105,7 +105,8 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f qualification/database/tests/f9-rollback-check.sql
       - name: Reuse established concurrent stale-finalization and safe rollback tests
         run: |
-          bash qualification/concurrency.sh
+          sed 's/-h 127\.0\.0\.1/-h "$PGHOST"/' qualification/concurrency.sh > /tmp/rc9-concurrency.sh
+          bash /tmp/rc9-concurrency.sh
           psql -X -v ON_ERROR_STOP=1 -f qualification/rollback/rollback_w1_tag_challenge.sql
           psql -X -v ON_ERROR_STOP=1 -f qualification/tag_challenge_rollback_check.sql
           psql -X -v ON_ERROR_STOP=1 -f qualification/rollback/rc7_safe_application_rollback.sql

@@ -76,12 +76,13 @@
     },
     {
       "path": "rc9-browser/site/matrix-quick-controls.js",
-      "source_sha256": "bf00fb02c68e630f62ac727d721b6e2bdb638bf6fb5d9c6a509f776fa98b8ec3",
-      "ci_sha256": "53d11743c1c8b53761e97f0bd23e4c2dfbfa90b8ff9dcc8b0abcd8061e1164c5",
-      "source_bytes": 7888,
-      "ci_bytes": 7873,
+      "source_sha256": "d2033388792924049e855e9d71c15d56d8600061c9ef9fd8dcfaa6079e5f964c",
+      "ci_sha256": "cdeaea07c945eb30a571c3a3e0eea3c97db7518a07c4c3d2984d74cfe8a660b7",
+      "source_bytes": 8017,
+      "ci_bytes": 8002,
       "ci_transformations": [
-        "production Supabase hostname replaced by inert local-only origin"
+        "production Supabase hostname replaced by inert local-only origin",
+        "hide floating Matrix launcher/backdrop while Bag Tags dialog is open after browser-visible footer obstruction"
       ]
     },
     {
@@ -113,7 +114,7 @@
   ],
   "ci_archive": {
     "path": "rc9-browser/rc9-site-fixture.tar.gz",
-    "sha256": "0182b272b8cb6902869308434f223662e60215258a21d20049e1cee5be0746ca",
-    "bytes": 137577
+    "sha256": "90ea24be5b6970c267c130f9c9d5ca307bb1789bf5ab36a458d928ef0232b40e",
+    "bytes": 135670
   }
 }
