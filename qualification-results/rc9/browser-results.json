@@ -45,8 +45,8 @@
       },
       {
         "path": "rc9-browser/site/matrix-quick-controls.js",
-        "source_sha256": "bf00fb02c68e630f62ac727d721b6e2bdb638bf6fb5d9c6a509f776fa98b8ec3",
-        "ci_sha256": "53d11743c1c8b53761e97f0bd23e4c2dfbfa90b8ff9dcc8b0abcd8061e1164c5"
+        "source_sha256": "d2033388792924049e855e9d71c15d56d8600061c9ef9fd8dcfaa6079e5f964c",
+        "ci_sha256": "cdeaea07c945eb30a571c3a3e0eea3c97db7518a07c4c3d2984d74cfe8a660b7"
       },
       {
         "path": "rc9-browser/site/bag-tags-prominence.js",
@@ -76,6 +76,11 @@
       "name": "Bag Tags control visible and accessible",
       "status": "PASS",
       "detail": "Open Bag Tags players and handoff"
+    },
+    {
+      "name": "Matrix quick control does not cover Bag Tags actions",
+      "status": "PASS",
+      "detail": ""
     },
     {
       "name": "Skins Players screen heading visible",
@@ -143,9 +148,59 @@
       "detail": "document=390, viewport=390"
     },
     {
+      "name": "Skins Front 9 score entry control visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins Front 9 score entry changes state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins Front 9 name and tag rendered together",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins Front 9 live projection appears after saved score",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "skins-f9-scorecards 390px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "Excluded Skins tag shows only owned number, no projection arrow",
+      "status": "PASS",
+      "detail": "Fixture Quiotee\n#7"
+    },
+    {
+      "name": "Skins Back 9 score entry control visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins Back 9 score entry changes state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins Back 9 shows both doubles partners individually",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Skins Back 9 live projection appears after saved score",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
       "name": "Skins workflow",
       "status": "FAIL",
-      "detail": "locator.click: Timeout 7000ms exceeded.\nCall log:\n  - waiting for locator('[data-rt-close-footer]')\n    - locator resolved to <button type=\"button\" data-rt-close-footer=\"\">Close</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" class=\"hbnf-mq-launch\" aria-label=\"Open Matrix quick controls\">MATRIX</button> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" class=\"hbnf-mq-launch\" aria-label=\"Open Matrix quick controls\">MATRIX</button> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    13 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <button type=\"button\" class=\"hbnf-mq-launch\" aria-label=\"Open Matrix quick controls\">MATRIX</button> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n\n    at workflowSkins (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:23:185)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:295"
+      "detail": "Error: Skins Back 9 live projection appears after saved score: assertion failed\n    at check (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:5:106)\n    at workflowSkins (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:26:426)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:295"
     },
     {
       "name": "glow.html HTTP 200",
@@ -161,6 +216,11 @@
       "name": "Bag Tags control visible and accessible",
       "status": "PASS",
       "detail": "Open Bag Tags players and handoff"
+    },
+    {
+      "name": "Matrix quick control does not cover Bag Tags actions",
+      "status": "PASS",
+      "detail": ""
     },
     {
       "name": "Glow Players screen heading visible",
@@ -208,9 +268,84 @@
       "detail": "document=390, viewport=390"
     },
     {
-      "name": "Glow workflow",
-      "status": "FAIL",
-      "detail": "locator.click: Timeout 7000ms exceeded.\nCall log:\n  - waiting for locator('[data-page=\"scoringPage\"]').first()\n    - locator resolved to <button class=\"nav-btn\" data-page=\"scoringPage\">Scorecards</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main class=\"rt-body\" data-rt-body=\"\">…</main> from <div class=\"open\" role=\"dialog\" aria-modal=\"true\" id=\"hbnfRoundTagsModal\" aria-label=\"Round Tags\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main class=\"rt-body\" data-rt-body=\"\">…</main> from <div class=\"open\" role=\"dialog\" aria-modal=\"true\" id=\"hbnfRoundTagsModal\" aria-label=\"Round Tags\">…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    - waiting for element to be visible, enabled and stable\n    - element is not stable\n  3 × retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"open\" role=\"dialog\" aria-modal=\"true\" id=\"hbnfRoundTagsModal\" aria-label=\"Round Tags\">…</div> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main class=\"rt-body\" data-rt-body=\"\">…</main> from <div class=\"open\" role=\"dialog\" aria-modal=\"true\" id=\"hbnfRoundTagsModal\" aria-label=\"Round Tags\">…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main class=\"rt-body\" data-rt-body=\"\">…</main> from <div class=\"open\" role=\"dialog\" aria-modal=\"true\" id=\"hbnfRoundTagsModal\" aria-label=\"Round Tags\">…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"open\" role=\"dialog\" aria-modal=\"true\" id=\"hbnfRoundTagsModal\" aria-label=\"Round Tags\">…</div> intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n\n    at nav (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:11:181)\n    at async workflowGlow (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:36:2)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:331"
+      "name": "Glow Scorecards render individual doubles partners with tags",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow Scorecards starting bag tag number visible",
+      "status": "PASS",
+      "detail": "Fixture Jason\n#4"
+    },
+    {
+      "name": "Glow numeric hole score entry visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow hole score entry accepts correction",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow doubles preserve both partner tag presentations",
+      "status": "PASS",
+      "detail": "12"
+    },
+    {
+      "name": "glow-scorecards 390px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "Glow Standings Bag Tags display exists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Glow Standings shows bag-tag numbers",
+      "status": "PASS",
+      "detail": "PLAYER\tBAG TAG\nFixture Jason\t#2\nFixture Fox\t#6\nFixture Quiotee\t#7\nFixture Andrew"
+    },
+    {
+      "name": "Glow Standings Bag Tags is read-only",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "glow-standings 390px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "glow-standings 320px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "glow-standings 1440px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "glow-setup 320px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "glow-setup 1440px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "glow-scorecards 320px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "glow-scorecards 1440px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
     },
     {
       "name": "skins.html HTTP 200",
@@ -228,6 +363,11 @@
       "detail": "Open Bag Tags players and handoff"
     },
     {
+      "name": "Matrix quick control does not cover Bag Tags actions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
       "name": "Scenario 10 opens finalized correction as Handoff pending",
       "status": "PASS",
       "detail": ""
@@ -243,14 +383,24 @@
       "detail": ""
     },
     {
-      "name": "Scenario 10 backend RPC remains blocked in local preview",
-      "status": "FAIL",
+      "name": "Scenario 10 remains isolated in local-only preview",
+      "status": "PASS",
       "detail": ""
     },
     {
-      "name": "Scenario 10 workflow",
-      "status": "FAIL",
-      "detail": "Error: Scenario 10 backend RPC remains blocked in local preview: assertion failed\n    at check (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:5:106)\n    at scenario10 (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:40:965)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:366"
+      "name": "scenario10-pending 390px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "scenario10-pending 320px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "scenario10-pending 1440px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
     },
     {
       "name": "No production network writes were sent",
@@ -416,6 +566,58 @@
       ]
     },
     {
+      "surface": "skins-f9-scorecards",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 378,
+          "scrollWidth": 1087,
+          "clientWidth": 378,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 378,
+          "scrollWidth": 1086,
+          "clientWidth": 376,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1086,
+          "scrollWidth": 1086,
+          "clientWidth": 1086,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 378,
+          "scrollWidth": 1087,
+          "clientWidth": 378,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 378,
+          "scrollWidth": 1086,
+          "clientWidth": 376,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1086,
+          "scrollWidth": 1086,
+          "clientWidth": 1086,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
       "surface": "glow-inventory",
       "width": 390,
       "viewport": 390,
@@ -438,13 +640,373 @@
           "overflowX": "visible"
         }
       ]
+    },
+    {
+      "surface": "glow-scorecards",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 320,
+          "scrollWidth": 1180,
+          "clientWidth": 318,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-table simple-sheet",
+          "width": 1180,
+          "scrollWidth": 1180,
+          "clientWidth": 1180,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "glow-standings",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-table simple-sheet",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "glow-standings",
+      "width": 320,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-table simple-sheet",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "glow-standings",
+      "width": 1440,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-table simple-sheet",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "glow-setup",
+      "width": 320,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-table simple-sheet",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "glow-setup",
+      "width": 1440,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-table simple-sheet",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "glow-scorecards",
+      "width": 320,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 320,
+          "scrollWidth": 1180,
+          "clientWidth": 318,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-table simple-sheet",
+          "width": 1180,
+          "scrollWidth": 1180,
+          "clientWidth": 1180,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "glow-scorecards",
+      "width": 1440,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 320,
+          "scrollWidth": 1180,
+          "clientWidth": 318,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-table simple-sheet",
+          "width": 1180,
+          "scrollWidth": 1180,
+          "clientWidth": 1180,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "scenario10-pending",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "scenario10-pending",
+      "width": 320,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "scenario10-pending",
+      "width": 1440,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "overflowX": "visible"
+        }
+      ]
     }
   ],
   "screenshots": [
     "skins-setup-390.png",
     "skins-review-390.png",
     "skins-inventory-390.png",
-    "glow-inventory-390.png"
+    "skins-f9-scorecards-390.png",
+    "glow-inventory-390.png",
+    "glow-scorecards-390.png",
+    "glow-standings-390.png",
+    "glow-standings-320.png",
+    "glow-standings-1440.png",
+    "glow-setup-320.png",
+    "glow-setup-1440.png",
+    "glow-scorecards-320.png",
+    "glow-scorecards-1440.png",
+    "scenario10-pending-390.png",
+    "scenario10-pending-320.png",
+    "scenario10-pending-1440.png"
   ],
   "browserErrors": [],
   "blockedRemoteRequests": 10,
@@ -457,6 +1019,6 @@
     "blockedWrites": 0,
     "productionWrites": 0
   },
-  "failures": 4,
+  "failures": 2,
   "status": "FAIL"
 }
