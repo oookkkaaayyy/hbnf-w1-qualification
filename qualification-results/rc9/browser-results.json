@@ -5,13 +5,13 @@
     "files": [
       {
         "path": "rc9-browser/site/skins.html",
-        "source_sha256": "92c2aa724a4337b2a6410b84d38fd1df22d52d78404a647e099b9c48f7454b4c",
-        "ci_sha256": "e67e80120e75003b92d5018d97af797a20c0ca909b1f5843f272de5a4a8ca996"
+        "source_sha256": "50738602e303ba2133cf09e90a43baa4fff15edc30c570cdb51520170d12ae62",
+        "ci_sha256": "b3bc4e4d19a80bc53005add4370e288c294e6ddccb1e2b2d99c208dd9931e79b"
       },
       {
         "path": "rc9-browser/site/glow.html",
-        "source_sha256": "b2939f786f534de61bce4ed1136cc41b5790f245a91a5eab8272a2bb89bc0ae6",
-        "ci_sha256": "6cdca6b98ccc373d0379e20ab0b5c408a5d5007a884696fb469a84b94209348f"
+        "source_sha256": "2ae7331480c708edb5807d83746e9d427d6cb58d90519e7282481ecc8d7eec69",
+        "ci_sha256": "2300ec33bed28145033e9dafd01c0109a5407fa67d1b2e20537fba866d664352"
       },
       {
         "path": "rc9-browser/site/index.html",
@@ -50,8 +50,8 @@
       },
       {
         "path": "rc9-browser/site/bag-tags-prominence.js",
-        "source_sha256": "e4db42185d987e72abe79ec181efad160ba176067eebdcae77a45b3814d811ce",
-        "ci_sha256": "e4db42185d987e72abe79ec181efad160ba176067eebdcae77a45b3814d811ce"
+        "source_sha256": "49c97899a57302a20bfd993f683555f780f2c82036b564ac3565edd0d0db85d1",
+        "ci_sha256": "49c97899a57302a20bfd993f683555f780f2c82036b564ac3565edd0d0db85d1"
       },
       {
         "path": "rc9-browser/site/w1-preview-adapter.js",
@@ -323,17 +323,7 @@
       "detail": "document=1440, viewport=1440"
     },
     {
-      "name": "Bag Tags control visible and accessible",
-      "status": "PASS",
-      "detail": "Manage Bag Tags"
-    },
-    {
-      "name": "Matrix quick control does not cover Bag Tags actions",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "Skins Standings Bag Tags button opens from this tab",
+      "name": "Skins Standings has no Bag Tags edit action",
       "status": "PASS",
       "detail": ""
     },
@@ -483,17 +473,7 @@
       "detail": "document=390, viewport=390"
     },
     {
-      "name": "Bag Tags control visible and accessible",
-      "status": "PASS",
-      "detail": "Manage Bag Tags"
-    },
-    {
-      "name": "Matrix quick control does not cover Bag Tags actions",
-      "status": "PASS",
-      "detail": ""
-    },
-    {
-      "name": "Glow Standings Bag Tags button opens from this tab",
+      "name": "Glow Standings has no Bag Tags edit action",
       "status": "PASS",
       "detail": ""
     },

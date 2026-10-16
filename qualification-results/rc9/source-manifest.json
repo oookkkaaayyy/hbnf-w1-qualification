@@ -4,10 +4,10 @@
   "files": [
     {
       "path": "rc9-browser/site/skins.html",
-      "source_sha256": "92c2aa724a4337b2a6410b84d38fd1df22d52d78404a647e099b9c48f7454b4c",
-      "ci_sha256": "e67e80120e75003b92d5018d97af797a20c0ca909b1f5843f272de5a4a8ca996",
-      "source_bytes": 197328,
-      "ci_bytes": 197054,
+      "source_sha256": "50738602e303ba2133cf09e90a43baa4fff15edc30c570cdb51520170d12ae62",
+      "ci_sha256": "b3bc4e4d19a80bc53005add4370e288c294e6ddccb1e2b2d99c208dd9931e79b",
+      "source_bytes": 197245,
+      "ci_bytes": 196971,
       "ci_transformations": [
         "BAG_TAG_DEFAULTS=[]",
         "remote fonts/xlsx blocked by runner route; image data URI reduced to inert pixel"
@@ -15,10 +15,10 @@
     },
     {
       "path": "rc9-browser/site/glow.html",
-      "source_sha256": "b2939f786f534de61bce4ed1136cc41b5790f245a91a5eab8272a2bb89bc0ae6",
-      "ci_sha256": "6cdca6b98ccc373d0379e20ab0b5c408a5d5007a884696fb469a84b94209348f",
-      "source_bytes": 1588334,
-      "ci_bytes": 206843,
+      "source_sha256": "2ae7331480c708edb5807d83746e9d427d6cb58d90519e7282481ecc8d7eec69",
+      "ci_sha256": "2300ec33bed28145033e9dafd01c0109a5407fa67d1b2e20537fba866d664352",
+      "source_bytes": 1588251,
+      "ci_bytes": 206760,
       "ci_transformations": [
         "BAG_TAG_DEFAULTS=[]",
         "GLOW_LEGACY_DATA synthetic-empty fixture",
@@ -86,10 +86,10 @@
     },
     {
       "path": "rc9-browser/site/bag-tags-prominence.js",
-      "source_sha256": "e4db42185d987e72abe79ec181efad160ba176067eebdcae77a45b3814d811ce",
-      "ci_sha256": "e4db42185d987e72abe79ec181efad160ba176067eebdcae77a45b3814d811ce",
-      "source_bytes": 3912,
-      "ci_bytes": 3912,
+      "source_sha256": "49c97899a57302a20bfd993f683555f780f2c82036b564ac3565edd0d0db85d1",
+      "ci_sha256": "49c97899a57302a20bfd993f683555f780f2c82036b564ac3565edd0d0db85d1",
+      "source_bytes": 3509,
+      "ci_bytes": 3509,
       "ci_transformations": []
     },
     {
@@ -113,7 +113,8 @@
   ],
   "ci_archive": {
     "path": "rc9-browser/rc9-site-fixture.tar.gz",
-    "sha256": "e0ceaca08afaca3ad7e7076489dd2e5b3e1480a56bd57c1178949d2a58be5c1d",
-    "bytes": 529713
+    "sha256": "b3e03b4f2447e0c605adc8b71a8683b41c8f444899d99f8c6fae7b91fcf4a392",
+    "bytes": 529579
   }
 }
+
