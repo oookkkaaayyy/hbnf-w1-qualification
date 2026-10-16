@@ -195,7 +195,7 @@
     {
       "name": "Skins workflow",
       "status": "FAIL",
-      "detail": "Error: Skins Front 9 live projection appears after saved score: assertion failed\n    at check (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:5:106)\n    at workflowSkins (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:24:479)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:295"
+      "detail": "Error: Skins Front 9 live projection appears after saved score: assertion failed\n    at check (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:5:106)\n    at workflowSkins (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:24:787)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:295"
     },
     {
       "name": "glow.html HTTP 200",
@@ -350,32 +350,32 @@
     {
       "name": "glow-standings 320px no page-level horizontal overflow",
       "status": "PASS",
-      "detail": "document=390, viewport=390"
+      "detail": "document=320, viewport=320"
     },
     {
       "name": "glow-standings 1440px no page-level horizontal overflow",
       "status": "PASS",
-      "detail": "document=390, viewport=390"
+      "detail": "document=1440, viewport=1440"
     },
     {
       "name": "glow-setup 320px no page-level horizontal overflow",
       "status": "PASS",
-      "detail": "document=390, viewport=390"
+      "detail": "document=320, viewport=320"
     },
     {
       "name": "glow-setup 1440px no page-level horizontal overflow",
       "status": "PASS",
-      "detail": "document=390, viewport=390"
+      "detail": "document=1440, viewport=1440"
     },
     {
       "name": "glow-scorecards 320px no page-level horizontal overflow",
       "status": "PASS",
-      "detail": "document=390, viewport=390"
+      "detail": "document=320, viewport=320"
     },
     {
       "name": "glow-scorecards 1440px no page-level horizontal overflow",
       "status": "PASS",
-      "detail": "document=390, viewport=390"
+      "detail": "document=1440, viewport=1440"
     },
     {
       "name": "skins.html HTTP 200",
@@ -425,12 +425,12 @@
     {
       "name": "scenario10-pending 320px no page-level horizontal overflow",
       "status": "PASS",
-      "detail": "document=390, viewport=390"
+      "detail": "document=320, viewport=320"
     },
     {
       "name": "scenario10-pending 1440px no page-level horizontal overflow",
       "status": "PASS",
-      "detail": "document=390, viewport=390"
+      "detail": "document=1440, viewport=1440"
     },
     {
       "name": "No production network writes were sent",
@@ -670,9 +670,9 @@
     {
       "surface": "glow-standings",
       "width": 320,
-      "viewport": 390,
-      "document": 390,
-      "body": 390,
+      "viewport": 320,
+      "document": 320,
+      "body": 320,
       "overflow": false,
       "scorecardWraps": [
         {
@@ -694,9 +694,9 @@
     {
       "surface": "glow-standings",
       "width": 1440,
-      "viewport": 390,
-      "document": 390,
-      "body": 390,
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
       "overflow": false,
       "scorecardWraps": [
         {
@@ -718,9 +718,9 @@
     {
       "surface": "glow-setup",
       "width": 320,
-      "viewport": 390,
-      "document": 390,
-      "body": 390,
+      "viewport": 320,
+      "document": 320,
+      "body": 320,
       "overflow": false,
       "scorecardWraps": [
         {
@@ -742,9 +742,9 @@
     {
       "surface": "glow-setup",
       "width": 1440,
-      "viewport": 390,
-      "document": 390,
-      "body": 390,
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
       "overflow": false,
       "scorecardWraps": [
         {
@@ -766,16 +766,16 @@
     {
       "surface": "glow-scorecards",
       "width": 320,
-      "viewport": 390,
-      "document": 390,
-      "body": 390,
+      "viewport": 320,
+      "document": 320,
+      "body": 320,
       "overflow": false,
       "scorecardWraps": [
         {
           "class": "scorecard-wrap",
-          "width": 320,
+          "width": 250,
           "scrollWidth": 1180,
-          "clientWidth": 318,
+          "clientWidth": 248,
           "overflowX": "auto"
         },
         {
@@ -790,23 +790,23 @@
     {
       "surface": "glow-scorecards",
       "width": 1440,
-      "viewport": 390,
-      "document": 390,
-      "body": 390,
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
       "overflow": false,
       "scorecardWraps": [
         {
           "class": "scorecard-wrap",
-          "width": 320,
-          "scrollWidth": 1180,
-          "clientWidth": 318,
+          "width": 1202,
+          "scrollWidth": 1470,
+          "clientWidth": 1200,
           "overflowX": "auto"
         },
         {
           "class": "scorecard-table simple-sheet",
-          "width": 1180,
-          "scrollWidth": 1180,
-          "clientWidth": 1180,
+          "width": 1470,
+          "scrollWidth": 1470,
+          "clientWidth": 1470,
           "overflowX": "visible"
         }
       ]
@@ -866,9 +866,9 @@
     {
       "surface": "scenario10-pending",
       "width": 320,
-      "viewport": 390,
-      "document": 390,
-      "body": 390,
+      "viewport": 320,
+      "document": 320,
+      "body": 320,
       "overflow": false,
       "scorecardWraps": [
         {
@@ -918,9 +918,9 @@
     {
       "surface": "scenario10-pending",
       "width": 1440,
-      "viewport": 390,
-      "document": 390,
-      "body": 390,
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
       "overflow": false,
       "scorecardWraps": [
         {
