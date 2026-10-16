@@ -188,14 +188,29 @@
       "detail": ""
     },
     {
+      "name": "skins-f9-scorecards 390px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=390, viewport=390"
+    },
+    {
+      "name": "skins-f9-scorecards 320px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=320, viewport=320"
+    },
+    {
+      "name": "skins-f9-scorecards 1440px no page-level horizontal overflow",
+      "status": "PASS",
+      "detail": "document=1440, viewport=1440"
+    },
+    {
       "name": "Skins Front 9 live projection appears after saved score",
       "status": "FAIL",
-      "detail": ""
+      "detail": "{\"f9Projection\":[\"#3\",\"#6\",\"#10\",\"#17\",\"#7\",\"—\"],\"f9Debug\":{\"save\":{\"dirty\":false,\"status\":\"Staging sandbox • local saves only\"},\"status\":\"Staging sandbox • local saves only\",\"winners\":{\"1\":\"card_1_p_0\",\"2\":\"card_1_p_1\"}}}"
     },
     {
       "name": "Skins workflow",
       "status": "FAIL",
-      "detail": "Error: Skins Front 9 live projection appears after saved score: assertion failed\n    at check (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:5:106)\n    at workflowSkins (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:24:787)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:295"
+      "detail": "Error: Skins Front 9 live projection appears after saved score: {\"f9Projection\":[\"#3\",\"#6\",\"#10\",\"#17\",\"#7\",\"—\"],\"f9Debug\":{\"save\":{\"dirty\":false,\"status\":\"Staging sandbox • local saves only\"},\"status\":\"Staging sandbox • local saves only\",\"winners\":{\"1\":\"card_1_p_0\",\"2\":\"card_1_p_1\"}}}\n    at check (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:5:106)\n    at workflowSkins (/__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:24:1448)\n    at async /__w/hbnf-w1-qualification/hbnf-w1-qualification/rc9-browser/tests/qualify.js:41:295"
     },
     {
       "name": "glow.html HTTP 200",
@@ -596,6 +611,162 @@
       ]
     },
     {
+      "surface": "skins-f9-scorecards",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "body": 390,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 378,
+          "scrollWidth": 1087,
+          "clientWidth": 378,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 378,
+          "scrollWidth": 1086,
+          "clientWidth": 376,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1086,
+          "scrollWidth": 1086,
+          "clientWidth": 1086,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 378,
+          "scrollWidth": 1087,
+          "clientWidth": 378,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 378,
+          "scrollWidth": 1086,
+          "clientWidth": 376,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1086,
+          "scrollWidth": 1086,
+          "clientWidth": 1086,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "skins-f9-scorecards",
+      "width": 320,
+      "viewport": 320,
+      "document": 320,
+      "body": 320,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 308,
+          "scrollWidth": 1087,
+          "clientWidth": 308,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 308,
+          "scrollWidth": 1086,
+          "clientWidth": 306,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1086,
+          "scrollWidth": 1086,
+          "clientWidth": 1086,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 308,
+          "scrollWidth": 1087,
+          "clientWidth": 308,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 308,
+          "scrollWidth": 1086,
+          "clientWidth": 306,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1086,
+          "scrollWidth": 1086,
+          "clientWidth": 1086,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "surface": "skins-f9-scorecards",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "overflow": false,
+      "scorecardWraps": [
+        {
+          "class": "scorecard-wrap",
+          "width": 1240,
+          "scrollWidth": 1331,
+          "clientWidth": 1238,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 1238,
+          "scrollWidth": 1330,
+          "clientWidth": 1236,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1330,
+          "scrollWidth": 1330,
+          "clientWidth": 1330,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-wrap",
+          "width": 1240,
+          "scrollWidth": 1331,
+          "clientWidth": 1238,
+          "overflowX": "auto"
+        },
+        {
+          "class": "scorecard-card",
+          "width": 1238,
+          "scrollWidth": 1330,
+          "clientWidth": 1236,
+          "overflowX": "visible"
+        },
+        {
+          "class": "scorecard-table",
+          "width": 1330,
+          "scrollWidth": 1330,
+          "clientWidth": 1330,
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
       "surface": "glow-inventory",
       "width": 390,
       "viewport": 390,
@@ -972,6 +1143,9 @@
     "skins-setup-390.png",
     "skins-review-390.png",
     "skins-inventory-390.png",
+    "skins-f9-scorecards-390.png",
+    "skins-f9-scorecards-320.png",
+    "skins-f9-scorecards-1440.png",
     "glow-inventory-390.png",
     "glow-scorecards-390.png",
     "glow-standings-390.png",
