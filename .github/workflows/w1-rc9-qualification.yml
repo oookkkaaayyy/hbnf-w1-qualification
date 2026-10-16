@@ -4,6 +4,8 @@ on:
   push:
     branches: [w1-rc9-browser-qualification]
     paths:
+      - '.github/workflows/w1-rc9-qualification.yml'
+      - 'rc9-browser/**'
       - 'qualification/database/**'
   workflow_dispatch:
 
@@ -45,7 +47,7 @@ jobs:
       - name: Checkout isolated qualification branch
         uses: actions/checkout@v4
       - name: Expand sanitized RC9 app sources for the runner
-        run: mkdir -p rc9-browser/site && tar -xzf rc9-browser/rc9-site-fixture.tar.gz -C rc9-browser/site
+        run: base64 -d rc9-browser/rc9-site-fixture.tar.gz.b64 > rc9-browser/rc9-site-fixture.tar.gz && mkdir -p rc9-browser/site && tar -xzf rc9-browser/rc9-site-fixture.tar.gz -C rc9-browser/site
       - name: Install pinned Playwright package matching the browser image
         run: cd rc9-browser && npm install --no-save --ignore-scripts playwright@1.63.0
       - name: Verify RC9 sanitized source identity and no credential material
